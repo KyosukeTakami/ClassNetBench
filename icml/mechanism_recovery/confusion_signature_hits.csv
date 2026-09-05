@@ -1,0 +1,7 @@
+,random,homophily,popularity,triadic,reciprocity,memory
+random,-,n,n,n,n,n
+homophily,-,Y,n,Y,n,n
+popularity,-,n,Y,Y,n,n
+triadic,-,n,n,Y,Y,n
+reciprocity,-,n,n,n,Y,n
+memory,-,n,n,n,n,n

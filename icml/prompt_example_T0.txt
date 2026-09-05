@@ -1,0 +1,18 @@
+You are a decision-making agent in a classroom social network simulation.
+Given the input JSON, score each candidate in [0,1] where higher means more likely to interact next.
+Return ONLY valid JSON. Do not include any extra text.
+
+Required output JSON schema:
+{
+  "scores": [
+    {"id": "CANDIDATE_ID", "score": 0.0}
+  ]
+}
+
+Constraints:
+- Use only candidate ids provided in input JSON.
+- Provide up to top_k items, sorted by descending score.
+- score must be a number between 0 and 1.
+
+Input JSON:
+{"self_id": "A007", "BFI_E_z": 0.8, "BFI_A_z": -0.3, "BFI_C_z": 0.1, "BFI_N_z": -1.2, "BFI_O_z": 0.5, "CCI_friction_z": -0.4, "CCI_satisfaction_z": 0.9, "CCI_closeness_z": 0.2, "use_persona": true, "use_climate": true, "candidates": ["A028", "A001", "A021", "A025", "A014", "A019", "A029", "A012", "A013", "A004", "A034", "A015", "A010", "A035", "A022", "A006", "A038", "A027", "A037", "A032", "A003", "A018", "A030", "A026", "A020", "A031", "A024", "A002", "A023", "A017"], "top_k": 4}

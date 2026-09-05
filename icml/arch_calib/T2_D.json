@@ -1,0 +1,14 @@
+{
+  "choice_mode": "variable",
+  "llm_candidate_traits": 1,
+  "llm_history": 0,
+  "quota_mode": 0,
+  "alpha": 2.561,
+  "p_new": 0.054,
+  "weight_rule": "rank",
+  "rank_weights": "1.0,0.7,0.5,0.3,0.2",
+  "add_if_absent": 1,
+  "top_k": 4,
+  "select_threshold": 0.666,
+  "twin_score_dist_file": "icml/twin_score_dist_gpt4omini.json"
+}

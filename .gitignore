@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# secrets
+.env
+*.env
+
+# raw public data: fetched by classnetbench/fetch.sh, never committed
+data_public/raw/
+
+# raw simulation runs (reproducible from code)
+results/icml/bench_runs/
+results/paper/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

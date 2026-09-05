@@ -1,0 +1,7 @@
+mech,certified,expected
+random,,
+homophily,d_clustering;d_modularity;d_r_E_deg,d_clustering
+popularity,d_assortativity;d_clustering;d_modularity;d_r_E_deg;d_reciprocity;ks_degree,d_r_E_deg
+triadic,d_clustering;d_modularity;d_reciprocity,d_clustering
+reciprocity,d_reciprocity;ks_degree,d_reciprocity
+memory,d_reciprocity,d_modularity

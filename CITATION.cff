@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this benchmark or audit, please cite the paper (under review; details to be added upon publication)."
+title: "ClassNetBench & the Simulator Identifiability Audit"
+type: software
+authors:
+  - name: "The ClassNetBench authors"
+year: 2026
+license: MIT
+abstract: >
+  Code and frozen calibrations for auditing whether the network structure
+  produced by LLM-agent social simulators is attributable to the agent policy
+  (architecture-matched random twins, label permutation tests, density-
+  conditioned component-wise evaluation, mechanism-recovery self-audit).

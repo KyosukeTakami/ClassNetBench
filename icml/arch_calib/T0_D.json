@@ -1,0 +1,12 @@
+{
+  "choice_mode": "topk",
+  "llm_candidate_traits": 0,
+  "llm_history": 0,
+  "quota_mode": 0,
+  "alpha": 1.466,
+  "p_new": 0.074,
+  "weight_rule": "rank_score",
+  "rank_weights": "1.0,0.7,0.5,0.3,0.2",
+  "add_if_absent": 1,
+  "top_k": 2
+}

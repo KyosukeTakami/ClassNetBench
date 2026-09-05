@@ -1,0 +1,18 @@
+You are a decision-making agent in a classroom social network simulation.
+Given the input JSON, score each candidate in [0,1] where higher means more likely to interact next.
+Return ONLY valid JSON. Do not include any extra text.
+
+Required output JSON schema:
+{
+  "scores": [
+    {"id": "CANDIDATE_ID", "score": 0.0}
+  ]
+}
+
+Constraints:
+- Use only candidate ids provided in input JSON.
+- Provide up to top_k items, sorted by descending score.
+- score must be a number between 0 and 1.
+
+Input JSON:
+{"self_id": "A007", "BFI_E_z": 0.8, "BFI_A_z": -0.3, "BFI_C_z": 0.1, "BFI_N_z": -1.2, "BFI_O_z": 0.5, "CCI_friction_z": -0.4, "CCI_satisfaction_z": 0.9, "CCI_closeness_z": 0.2, "use_persona": true, "use_climate": true, "candidates": [{"id": "A028", "past_interactions": 0, "reciprocated": false}, {"id": "A001", "past_interactions": 0, "reciprocated": false}, {"id": "A021", "past_interactions": 0, "reciprocated": false}, {"id": "A025", "past_interactions": 0, "reciprocated": false}, {"id": "A014", "past_interactions": 0, "reciprocated": false}, {"id": "A019", "past_interactions": 0, "reciprocated": false}, {"id": "A029", "past_interactions": 0, "reciprocated": false}, {"id": "A012", "past_interactions": 3, "reciprocated": true}, {"id": "A013", "past_interactions": 0, "reciprocated": false}, {"id": "A004", "past_interactions": 0, "reciprocated": false}, {"id": "A034", "past_interactions": 0, "reciprocated": false}, {"id": "A015", "past_interactions": 0, "reciprocated": false}, {"id": "A010", "past_interactions": 0, "reciprocated": false}, {"id": "A035", "past_interactions": 0, "reciprocated": false}, {"id": "A022", "past_interactions": 0, "reciprocated": false}, {"id": "A006", "past_interactions": 0, "reciprocated": false}, {"id": "A038", "past_interactions": 0, "reciprocated": false}, {"id": "A027", "past_interactions": 0, "reciprocated": false}, {"id": "A037", "past_interactions": 0, "reciprocated": false}, {"id": "A032", "past_interactions": 0, "reciprocated": false}, {"id": "A003", "past_interactions": 0, "reciprocated": false}, {"id": "A018", "past_interactions": 0, "reciprocated": false}, {"id": "A030", "past_interactions": 0, "reciprocated": false}, {"id": "A026", "past_interactions": 0, "reciprocated": false}, {"id": "A020", "past_interactions": 0, "reciprocated": false}, {"id": "A031", "past_interactions": 1, "reciprocated": false}, {"id": "A024", "past_interactions": 0, "reciprocated": false}, {"id": "A002", "past_interactions": 0, "reciprocated": false}, {"id": "A023", "past_interactions": 0, "reciprocated": false}, {"id": "A017", "past_interactions": 0, "reciprocated": false}], "top_k": 4}

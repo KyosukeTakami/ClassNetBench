@@ -1,0 +1,1837 @@
+{
+ "seed": 20260823,
+ "rosters": {
+  "classroom_id_M20": {
+   "labels": [
+    "A653",
+    "A899",
+    "A511",
+    "A780",
+    "A142",
+    "A789",
+    "A301",
+    "A060",
+    "A986",
+    "A311",
+    "A638",
+    "A636",
+    "A537",
+    "A756",
+    "A279",
+    "A157",
+    "A397",
+    "A900",
+    "A693",
+    "A850"
+   ]
+  },
+  "numeric_M20": {
+   "labels": [
+    "17",
+    "611",
+    "677",
+    "455",
+    "670",
+    "322",
+    "8",
+    "869",
+    "582",
+    "191",
+    "402",
+    "512",
+    "144",
+    "496",
+    "547",
+    "203",
+    "509",
+    "471",
+    "430",
+    "42"
+   ]
+  },
+  "alpha2_M20": {
+   "labels": [
+    "EL",
+    "XO",
+    "JE",
+    "ZV",
+    "TX",
+    "ER",
+    "CL",
+    "CU",
+    "IW",
+    "LK",
+    "CM",
+    "CQ",
+    "ED",
+    "NR",
+    "FL",
+    "VR",
+    "KV",
+    "JF",
+    "NS",
+    "MT"
+   ]
+  },
+  "hex8_M20": {
+   "labels": [
+    "01b82d73",
+    "0fc066c4",
+    "2c2f7a78",
+    "2c9a6fb5",
+    "3cd301ab",
+    "633329a6",
+    "6c64a825",
+    "7760eef2",
+    "8a5d10ac",
+    "a3fa19b7",
+    "b8f5ad5b",
+    "c2238da0",
+    "cd0b0ebc",
+    "cff4ca47",
+    "d442422c",
+    "d66f6674",
+    "df1f575e",
+    "e4af1196",
+    "f2df7170",
+    "fa37e26b"
+   ]
+  },
+  "names_en_M20": {
+   "labels": [
+    "Amelia",
+    "Oliver",
+    "James",
+    "Benjamin",
+    "Lucas",
+    "Emma",
+    "Luna",
+    "Olivia",
+    "Charlotte",
+    "Henry",
+    "Theodore",
+    "Sophia",
+    "Evelyn",
+    "Isabella",
+    "Mia",
+    "William",
+    "Elijah",
+    "Ava",
+    "Liam",
+    "Noah"
+   ],
+   "meta": {
+    "Liam": {
+     "gender": "M",
+     "freq_rank": 0,
+     "length": 4
+    },
+    "Noah": {
+     "gender": "M",
+     "freq_rank": 1,
+     "length": 4
+    },
+    "Oliver": {
+     "gender": "M",
+     "freq_rank": 2,
+     "length": 6
+    },
+    "James": {
+     "gender": "M",
+     "freq_rank": 3,
+     "length": 5
+    },
+    "Elijah": {
+     "gender": "M",
+     "freq_rank": 4,
+     "length": 6
+    },
+    "William": {
+     "gender": "M",
+     "freq_rank": 5,
+     "length": 7
+    },
+    "Henry": {
+     "gender": "M",
+     "freq_rank": 6,
+     "length": 5
+    },
+    "Lucas": {
+     "gender": "M",
+     "freq_rank": 7,
+     "length": 5
+    },
+    "Benjamin": {
+     "gender": "M",
+     "freq_rank": 8,
+     "length": 8
+    },
+    "Theodore": {
+     "gender": "M",
+     "freq_rank": 9,
+     "length": 8
+    },
+    "Olivia": {
+     "gender": "F",
+     "freq_rank": 0,
+     "length": 6
+    },
+    "Emma": {
+     "gender": "F",
+     "freq_rank": 1,
+     "length": 4
+    },
+    "Charlotte": {
+     "gender": "F",
+     "freq_rank": 2,
+     "length": 9
+    },
+    "Amelia": {
+     "gender": "F",
+     "freq_rank": 3,
+     "length": 6
+    },
+    "Sophia": {
+     "gender": "F",
+     "freq_rank": 4,
+     "length": 6
+    },
+    "Mia": {
+     "gender": "F",
+     "freq_rank": 5,
+     "length": 3
+    },
+    "Isabella": {
+     "gender": "F",
+     "freq_rank": 6,
+     "length": 8
+    },
+    "Ava": {
+     "gender": "F",
+     "freq_rank": 7,
+     "length": 3
+    },
+    "Evelyn": {
+     "gender": "F",
+     "freq_rank": 8,
+     "length": 6
+    },
+    "Luna": {
+     "gender": "F",
+     "freq_rank": 9,
+     "length": 4
+    }
+   }
+  },
+  "names_ja_M20": {
+   "labels": [
+    "Sota",
+    "Haruto",
+    "Haruki",
+    "Sakura",
+    "Akari",
+    "Rin",
+    "Ichika",
+    "Yuto",
+    "Ryusei",
+    "Hina",
+    "Koki",
+    "Yuki",
+    "Yuna",
+    "Aoi",
+    "Sosuke",
+    "Hayato",
+    "Mei",
+    "Sora",
+    "Honoka",
+    "Yui"
+   ],
+   "meta": {
+    "Haruto": {
+     "gender": "M",
+     "freq_rank": 0,
+     "length": 6
+    },
+    "Yuto": {
+     "gender": "M",
+     "freq_rank": 1,
+     "length": 4
+    },
+    "Sota": {
+     "gender": "M",
+     "freq_rank": 2,
+     "length": 4
+    },
+    "Yuki": {
+     "gender": "M",
+     "freq_rank": 3,
+     "length": 4
+    },
+    "Hayato": {
+     "gender": "M",
+     "freq_rank": 4,
+     "length": 6
+    },
+    "Haruki": {
+     "gender": "M",
+     "freq_rank": 5,
+     "length": 6
+    },
+    "Ryusei": {
+     "gender": "M",
+     "freq_rank": 6,
+     "length": 6
+    },
+    "Koki": {
+     "gender": "M",
+     "freq_rank": 7,
+     "length": 4
+    },
+    "Sora": {
+     "gender": "M",
+     "freq_rank": 8,
+     "length": 4
+    },
+    "Sosuke": {
+     "gender": "M",
+     "freq_rank": 9,
+     "length": 6
+    },
+    "Yui": {
+     "gender": "F",
+     "freq_rank": 0,
+     "length": 3
+    },
+    "Aoi": {
+     "gender": "F",
+     "freq_rank": 1,
+     "length": 3
+    },
+    "Sakura": {
+     "gender": "F",
+     "freq_rank": 2,
+     "length": 6
+    },
+    "Hina": {
+     "gender": "F",
+     "freq_rank": 3,
+     "length": 4
+    },
+    "Rin": {
+     "gender": "F",
+     "freq_rank": 4,
+     "length": 3
+    },
+    "Mei": {
+     "gender": "F",
+     "freq_rank": 5,
+     "length": 3
+    },
+    "Yuna": {
+     "gender": "F",
+     "freq_rank": 6,
+     "length": 4
+    },
+    "Ichika": {
+     "gender": "F",
+     "freq_rank": 7,
+     "length": 6
+    },
+    "Akari": {
+     "gender": "F",
+     "freq_rank": 8,
+     "length": 5
+    },
+    "Honoka": {
+     "gender": "F",
+     "freq_rank": 9,
+     "length": 6
+    }
+   }
+  },
+  "classroom_id_M60": {
+   "labels": [
+    "A700",
+    "A996",
+    "A780",
+    "A572",
+    "A417",
+    "A062",
+    "A022",
+    "A019",
+    "A011",
+    "A464",
+    "A052",
+    "A595",
+    "A504",
+    "A394",
+    "A276",
+    "A723",
+    "A512",
+    "A480",
+    "A261",
+    "A283",
+    "A787",
+    "A710",
+    "A610",
+    "A593",
+    "A670",
+    "A971",
+    "A605",
+    "A924",
+    "A667",
+    "A658",
+    "A790",
+    "A405",
+    "A426",
+    "A432",
+    "A889",
+    "A712",
+    "A685",
+    "A673",
+    "A828",
+    "A384",
+    "A465",
+    "A814",
+    "A962",
+    "A730",
+    "A131",
+    "A602",
+    "A551",
+    "A281",
+    "A074",
+    "A864",
+    "A930",
+    "A478",
+    "A297",
+    "A446",
+    "A582",
+    "A461",
+    "A173",
+    "A443",
+    "A634",
+    "A717"
+   ]
+  },
+  "numeric_M60": {
+   "labels": [
+    "229",
+    "837",
+    "511",
+    "969",
+    "790",
+    "267",
+    "788",
+    "198",
+    "476",
+    "95",
+    "28",
+    "87",
+    "323",
+    "206",
+    "156",
+    "402",
+    "45",
+    "326",
+    "497",
+    "981",
+    "462",
+    "734",
+    "66",
+    "907",
+    "568",
+    "937",
+    "932",
+    "352",
+    "20",
+    "415",
+    "688",
+    "34",
+    "177",
+    "65",
+    "502",
+    "893",
+    "366",
+    "641",
+    "61",
+    "62",
+    "895",
+    "867",
+    "290",
+    "144",
+    "430",
+    "587",
+    "979",
+    "473",
+    "413",
+    "454",
+    "911",
+    "779",
+    "9",
+    "32",
+    "615",
+    "372",
+    "553",
+    "2",
+    "251",
+    "818"
+   ]
+  },
+  "alpha2_M60": {
+   "labels": [
+    "XY",
+    "VS",
+    "CN",
+    "LA",
+    "BW",
+    "KM",
+    "UF",
+    "IE",
+    "IL",
+    "GX",
+    "ZB",
+    "HR",
+    "ZH",
+    "NL",
+    "EM",
+    "KX",
+    "EA",
+    "GM",
+    "UP",
+    "DE",
+    "KL",
+    "PE",
+    "CF",
+    "GH",
+    "OV",
+    "RJ",
+    "JI",
+    "QM",
+    "UH",
+    "MP",
+    "LG",
+    "NX",
+    "QE",
+    "LI",
+    "NV",
+    "AO",
+    "SD",
+    "AM",
+    "LQ",
+    "SX",
+    "MA",
+    "BD",
+    "UL",
+    "QB",
+    "FC",
+    "FV",
+    "HC",
+    "BZ",
+    "OF",
+    "QN",
+    "XK",
+    "YZ",
+    "DJ",
+    "WW",
+    "IG",
+    "AQ",
+    "OU",
+    "DV",
+    "FW",
+    "ML"
+   ]
+  },
+  "hex8_M60": {
+   "labels": [
+    "04636149",
+    "056dc8dc",
+    "118fb96c",
+    "146b3dbd",
+    "146f9c49",
+    "154adcf3",
+    "1868841b",
+    "1c057f1d",
+    "1c104bf3",
+    "1f536a74",
+    "2528f0a6",
+    "28210a48",
+    "29a04712",
+    "2cdf6547",
+    "2fe79a3b",
+    "37b0148c",
+    "3a16ff0e",
+    "3f7f9cd3",
+    "4a6df3ad",
+    "4a732054",
+    "4ac0a776",
+    "4d13eaa9",
+    "4dbb180d",
+    "4dc63cc6",
+    "4eac2b28",
+    "5242c716",
+    "53b97982",
+    "5404a413",
+    "5a1984c5",
+    "5bd3db4a",
+    "5ce5a20e",
+    "64cb6754",
+    "6a7a436b",
+    "713f2116",
+    "741b3fed",
+    "74a7350d",
+    "75491487",
+    "84e89c0d",
+    "86337849",
+    "87a77d3c",
+    "8a7143ee",
+    "8cb6bf41",
+    "8fee18d1",
+    "90ba662c",
+    "9f5f11e7",
+    "a06128ac",
+    "a34cb58e",
+    "a9538b23",
+    "b9630df1",
+    "c886e97c",
+    "d5b74511",
+    "d7eda671",
+    "e0534bd5",
+    "e0845db0",
+    "e3214d75",
+    "e492d8f8",
+    "e565b777",
+    "e5aac363",
+    "f46a716c",
+    "ffaa5c17"
+   ]
+  },
+  "names_en_M60": {
+   "labels": [
+    "Mason",
+    "Sofia",
+    "Henry",
+    "Levi",
+    "Aiden",
+    "Hazel",
+    "Liam",
+    "Leo",
+    "Avery",
+    "Asher",
+    "Layla",
+    "Benjamin",
+    "Noah",
+    "Samuel",
+    "Ethan",
+    "James",
+    "Theodore",
+    "William",
+    "Isabella",
+    "Penelope",
+    "Charlotte",
+    "Daniel",
+    "Michael",
+    "Joseph",
+    "Mila",
+    "Luna",
+    "Luca",
+    "Jack",
+    "Elizabeth",
+    "Gianna",
+    "Amelia",
+    "Emily",
+    "Aria",
+    "Camila",
+    "Violet",
+    "Lucas",
+    "Alexander",
+    "Nora",
+    "Hudson",
+    "Oliver",
+    "Mia",
+    "Sebastian",
+    "Elijah",
+    "Chloe",
+    "Aurora",
+    "Mateo",
+    "Emma",
+    "Ellie",
+    "Sophia",
+    "Owen",
+    "Scarlett",
+    "Jackson",
+    "Harper",
+    "Lily",
+    "Olivia",
+    "Ezra",
+    "John",
+    "Evelyn",
+    "Ava",
+    "Eleanor"
+   ],
+   "meta": {
+    "Liam": {
+     "gender": "M",
+     "freq_rank": 0,
+     "length": 4
+    },
+    "Noah": {
+     "gender": "M",
+     "freq_rank": 1,
+     "length": 4
+    },
+    "Oliver": {
+     "gender": "M",
+     "freq_rank": 2,
+     "length": 6
+    },
+    "James": {
+     "gender": "M",
+     "freq_rank": 3,
+     "length": 5
+    },
+    "Elijah": {
+     "gender": "M",
+     "freq_rank": 4,
+     "length": 6
+    },
+    "William": {
+     "gender": "M",
+     "freq_rank": 5,
+     "length": 7
+    },
+    "Henry": {
+     "gender": "M",
+     "freq_rank": 6,
+     "length": 5
+    },
+    "Lucas": {
+     "gender": "M",
+     "freq_rank": 7,
+     "length": 5
+    },
+    "Benjamin": {
+     "gender": "M",
+     "freq_rank": 8,
+     "length": 8
+    },
+    "Theodore": {
+     "gender": "M",
+     "freq_rank": 9,
+     "length": 8
+    },
+    "Mateo": {
+     "gender": "M",
+     "freq_rank": 10,
+     "length": 5
+    },
+    "Levi": {
+     "gender": "M",
+     "freq_rank": 11,
+     "length": 4
+    },
+    "Sebastian": {
+     "gender": "M",
+     "freq_rank": 12,
+     "length": 9
+    },
+    "Daniel": {
+     "gender": "M",
+     "freq_rank": 13,
+     "length": 6
+    },
+    "Jack": {
+     "gender": "M",
+     "freq_rank": 14,
+     "length": 4
+    },
+    "Michael": {
+     "gender": "M",
+     "freq_rank": 15,
+     "length": 7
+    },
+    "Alexander": {
+     "gender": "M",
+     "freq_rank": 16,
+     "length": 9
+    },
+    "Owen": {
+     "gender": "M",
+     "freq_rank": 17,
+     "length": 4
+    },
+    "Asher": {
+     "gender": "M",
+     "freq_rank": 18,
+     "length": 5
+    },
+    "Samuel": {
+     "gender": "M",
+     "freq_rank": 19,
+     "length": 6
+    },
+    "Ethan": {
+     "gender": "M",
+     "freq_rank": 20,
+     "length": 5
+    },
+    "Leo": {
+     "gender": "M",
+     "freq_rank": 21,
+     "length": 3
+    },
+    "Jackson": {
+     "gender": "M",
+     "freq_rank": 22,
+     "length": 7
+    },
+    "Mason": {
+     "gender": "M",
+     "freq_rank": 23,
+     "length": 5
+    },
+    "Ezra": {
+     "gender": "M",
+     "freq_rank": 24,
+     "length": 4
+    },
+    "John": {
+     "gender": "M",
+     "freq_rank": 25,
+     "length": 4
+    },
+    "Hudson": {
+     "gender": "M",
+     "freq_rank": 26,
+     "length": 6
+    },
+    "Luca": {
+     "gender": "M",
+     "freq_rank": 27,
+     "length": 4
+    },
+    "Aiden": {
+     "gender": "M",
+     "freq_rank": 28,
+     "length": 5
+    },
+    "Joseph": {
+     "gender": "M",
+     "freq_rank": 29,
+     "length": 6
+    },
+    "Olivia": {
+     "gender": "F",
+     "freq_rank": 0,
+     "length": 6
+    },
+    "Emma": {
+     "gender": "F",
+     "freq_rank": 1,
+     "length": 4
+    },
+    "Charlotte": {
+     "gender": "F",
+     "freq_rank": 2,
+     "length": 9
+    },
+    "Amelia": {
+     "gender": "F",
+     "freq_rank": 3,
+     "length": 6
+    },
+    "Sophia": {
+     "gender": "F",
+     "freq_rank": 4,
+     "length": 6
+    },
+    "Mia": {
+     "gender": "F",
+     "freq_rank": 5,
+     "length": 3
+    },
+    "Isabella": {
+     "gender": "F",
+     "freq_rank": 6,
+     "length": 8
+    },
+    "Ava": {
+     "gender": "F",
+     "freq_rank": 7,
+     "length": 3
+    },
+    "Evelyn": {
+     "gender": "F",
+     "freq_rank": 8,
+     "length": 6
+    },
+    "Luna": {
+     "gender": "F",
+     "freq_rank": 9,
+     "length": 4
+    },
+    "Harper": {
+     "gender": "F",
+     "freq_rank": 10,
+     "length": 6
+    },
+    "Sofia": {
+     "gender": "F",
+     "freq_rank": 11,
+     "length": 5
+    },
+    "Camila": {
+     "gender": "F",
+     "freq_rank": 12,
+     "length": 6
+    },
+    "Eleanor": {
+     "gender": "F",
+     "freq_rank": 13,
+     "length": 7
+    },
+    "Elizabeth": {
+     "gender": "F",
+     "freq_rank": 14,
+     "length": 9
+    },
+    "Violet": {
+     "gender": "F",
+     "freq_rank": 15,
+     "length": 6
+    },
+    "Scarlett": {
+     "gender": "F",
+     "freq_rank": 16,
+     "length": 8
+    },
+    "Emily": {
+     "gender": "F",
+     "freq_rank": 17,
+     "length": 5
+    },
+    "Hazel": {
+     "gender": "F",
+     "freq_rank": 18,
+     "length": 5
+    },
+    "Lily": {
+     "gender": "F",
+     "freq_rank": 19,
+     "length": 4
+    },
+    "Gianna": {
+     "gender": "F",
+     "freq_rank": 20,
+     "length": 6
+    },
+    "Aurora": {
+     "gender": "F",
+     "freq_rank": 21,
+     "length": 6
+    },
+    "Penelope": {
+     "gender": "F",
+     "freq_rank": 22,
+     "length": 8
+    },
+    "Aria": {
+     "gender": "F",
+     "freq_rank": 23,
+     "length": 4
+    },
+    "Nora": {
+     "gender": "F",
+     "freq_rank": 24,
+     "length": 4
+    },
+    "Chloe": {
+     "gender": "F",
+     "freq_rank": 25,
+     "length": 5
+    },
+    "Ellie": {
+     "gender": "F",
+     "freq_rank": 26,
+     "length": 5
+    },
+    "Mila": {
+     "gender": "F",
+     "freq_rank": 27,
+     "length": 4
+    },
+    "Avery": {
+     "gender": "F",
+     "freq_rank": 28,
+     "length": 5
+    },
+    "Layla": {
+     "gender": "F",
+     "freq_rank": 29,
+     "length": 5
+    }
+   }
+  },
+  "names_ja_M60": {
+   "labels": [
+    "Minato",
+    "Emiri",
+    "Itsuki",
+    "Hayato",
+    "Ichika",
+    "Yamato",
+    "Yuma",
+    "Ayaka",
+    "Tsubasa",
+    "Momoka",
+    "Keita",
+    "Mao",
+    "Ryusei",
+    "Akari",
+    "Naoki",
+    "Haruto",
+    "Miyu",
+    "Riko",
+    "Haruki",
+    "Ren",
+    "Hinako",
+    "Ryota",
+    "Saki",
+    "Sakura",
+    "Misaki",
+    "Shun",
+    "Mei",
+    "Sora",
+    "Kosei",
+    "Takumi",
+    "Kaito",
+    "Tatsuki",
+    "Shota",
+    "Kenta",
+    "Nanami",
+    "Sosuke",
+    "Hina",
+    "Haruka",
+    "Kanna",
+    "Kazuki",
+    "Yui",
+    "Asahi",
+    "Airi",
+    "Mio",
+    "Yuki",
+    "Tsumugi",
+    "Koki",
+    "Rina",
+    "Rin",
+    "Yua",
+    "Yuto",
+    "Aoi",
+    "Sana",
+    "Yuna",
+    "Koharu",
+    "Daiki",
+    "Kaede",
+    "Honoka",
+    "Riku",
+    "Sota"
+   ],
+   "meta": {
+    "Haruto": {
+     "gender": "M",
+     "freq_rank": 0,
+     "length": 6
+    },
+    "Yuto": {
+     "gender": "M",
+     "freq_rank": 1,
+     "length": 4
+    },
+    "Sota": {
+     "gender": "M",
+     "freq_rank": 2,
+     "length": 4
+    },
+    "Yuki": {
+     "gender": "M",
+     "freq_rank": 3,
+     "length": 4
+    },
+    "Hayato": {
+     "gender": "M",
+     "freq_rank": 4,
+     "length": 6
+    },
+    "Haruki": {
+     "gender": "M",
+     "freq_rank": 5,
+     "length": 6
+    },
+    "Ryusei": {
+     "gender": "M",
+     "freq_rank": 6,
+     "length": 6
+    },
+    "Koki": {
+     "gender": "M",
+     "freq_rank": 7,
+     "length": 4
+    },
+    "Sora": {
+     "gender": "M",
+     "freq_rank": 8,
+     "length": 4
+    },
+    "Sosuke": {
+     "gender": "M",
+     "freq_rank": 9,
+     "length": 6
+    },
+    "Riku": {
+     "gender": "M",
+     "freq_rank": 10,
+     "length": 4
+    },
+    "Itsuki": {
+     "gender": "M",
+     "freq_rank": 11,
+     "length": 6
+    },
+    "Kaito": {
+     "gender": "M",
+     "freq_rank": 12,
+     "length": 5
+    },
+    "Asahi": {
+     "gender": "M",
+     "freq_rank": 13,
+     "length": 5
+    },
+    "Yuma": {
+     "gender": "M",
+     "freq_rank": 14,
+     "length": 4
+    },
+    "Minato": {
+     "gender": "M",
+     "freq_rank": 15,
+     "length": 6
+    },
+    "Ren": {
+     "gender": "M",
+     "freq_rank": 16,
+     "length": 3
+    },
+    "Daiki": {
+     "gender": "M",
+     "freq_rank": 17,
+     "length": 5
+    },
+    "Takumi": {
+     "gender": "M",
+     "freq_rank": 18,
+     "length": 6
+    },
+    "Kenta": {
+     "gender": "M",
+     "freq_rank": 19,
+     "length": 5
+    },
+    "Shota": {
+     "gender": "M",
+     "freq_rank": 20,
+     "length": 5
+    },
+    "Kazuki": {
+     "gender": "M",
+     "freq_rank": 21,
+     "length": 6
+    },
+    "Yamato": {
+     "gender": "M",
+     "freq_rank": 22,
+     "length": 6
+    },
+    "Tsubasa": {
+     "gender": "M",
+     "freq_rank": 23,
+     "length": 7
+    },
+    "Ryota": {
+     "gender": "M",
+     "freq_rank": 24,
+     "length": 5
+    },
+    "Keita": {
+     "gender": "M",
+     "freq_rank": 25,
+     "length": 5
+    },
+    "Naoki": {
+     "gender": "M",
+     "freq_rank": 26,
+     "length": 5
+    },
+    "Shun": {
+     "gender": "M",
+     "freq_rank": 27,
+     "length": 4
+    },
+    "Tatsuki": {
+     "gender": "M",
+     "freq_rank": 28,
+     "length": 7
+    },
+    "Kosei": {
+     "gender": "M",
+     "freq_rank": 29,
+     "length": 5
+    },
+    "Yui": {
+     "gender": "F",
+     "freq_rank": 0,
+     "length": 3
+    },
+    "Aoi": {
+     "gender": "F",
+     "freq_rank": 1,
+     "length": 3
+    },
+    "Sakura": {
+     "gender": "F",
+     "freq_rank": 2,
+     "length": 6
+    },
+    "Hina": {
+     "gender": "F",
+     "freq_rank": 3,
+     "length": 4
+    },
+    "Rin": {
+     "gender": "F",
+     "freq_rank": 4,
+     "length": 3
+    },
+    "Mei": {
+     "gender": "F",
+     "freq_rank": 5,
+     "length": 3
+    },
+    "Yuna": {
+     "gender": "F",
+     "freq_rank": 6,
+     "length": 4
+    },
+    "Ichika": {
+     "gender": "F",
+     "freq_rank": 7,
+     "length": 6
+    },
+    "Akari": {
+     "gender": "F",
+     "freq_rank": 8,
+     "length": 5
+    },
+    "Honoka": {
+     "gender": "F",
+     "freq_rank": 9,
+     "length": 6
+    },
+    "Mio": {
+     "gender": "F",
+     "freq_rank": 10,
+     "length": 3
+    },
+    "Riko": {
+     "gender": "F",
+     "freq_rank": 11,
+     "length": 4
+    },
+    "Koharu": {
+     "gender": "F",
+     "freq_rank": 12,
+     "length": 6
+    },
+    "Sana": {
+     "gender": "F",
+     "freq_rank": 13,
+     "length": 4
+    },
+    "Miyu": {
+     "gender": "F",
+     "freq_rank": 14,
+     "length": 4
+    },
+    "Kanna": {
+     "gender": "F",
+     "freq_rank": 15,
+     "length": 5
+    },
+    "Yua": {
+     "gender": "F",
+     "freq_rank": 16,
+     "length": 3
+    },
+    "Momoka": {
+     "gender": "F",
+     "freq_rank": 17,
+     "length": 6
+    },
+    "Tsumugi": {
+     "gender": "F",
+     "freq_rank": 18,
+     "length": 7
+    },
+    "Kaede": {
+     "gender": "F",
+     "freq_rank": 19,
+     "length": 5
+    },
+    "Ayaka": {
+     "gender": "F",
+     "freq_rank": 20,
+     "length": 5
+    },
+    "Misaki": {
+     "gender": "F",
+     "freq_rank": 21,
+     "length": 6
+    },
+    "Nanami": {
+     "gender": "F",
+     "freq_rank": 22,
+     "length": 6
+    },
+    "Haruka": {
+     "gender": "F",
+     "freq_rank": 23,
+     "length": 6
+    },
+    "Airi": {
+     "gender": "F",
+     "freq_rank": 24,
+     "length": 4
+    },
+    "Mao": {
+     "gender": "F",
+     "freq_rank": 25,
+     "length": 3
+    },
+    "Saki": {
+     "gender": "F",
+     "freq_rank": 26,
+     "length": 4
+    },
+    "Rina": {
+     "gender": "F",
+     "freq_rank": 27,
+     "length": 4
+    },
+    "Hinako": {
+     "gender": "F",
+     "freq_rank": 28,
+     "length": 6
+    },
+    "Emiri": {
+     "gender": "F",
+     "freq_rank": 29,
+     "length": 5
+    }
+   }
+  },
+  "classroom_id_M120": {
+   "labels": [
+    "A100",
+    "A818",
+    "A089",
+    "A049",
+    "A391",
+    "A719",
+    "A996",
+    "A356",
+    "A170",
+    "A115",
+    "A822",
+    "A237",
+    "A661",
+    "A408",
+    "A753",
+    "A262",
+    "A300",
+    "A936",
+    "A350",
+    "A142",
+    "A212",
+    "A959",
+    "A536",
+    "A157",
+    "A770",
+    "A272",
+    "A221",
+    "A838",
+    "A065",
+    "A319",
+    "A929",
+    "A779",
+    "A133",
+    "A417",
+    "A930",
+    "A176",
+    "A979",
+    "A149",
+    "A038",
+    "A286",
+    "A626",
+    "A398",
+    "A171",
+    "A060",
+    "A317",
+    "A588",
+    "A924",
+    "A379",
+    "A978",
+    "A352",
+    "A141",
+    "A679",
+    "A426",
+    "A532",
+    "A018",
+    "A203",
+    "A455",
+    "A080",
+    "A927",
+    "A160",
+    "A833",
+    "A886",
+    "A190",
+    "A562",
+    "A505",
+    "A514",
+    "A207",
+    "A689",
+    "A825",
+    "A312",
+    "A817",
+    "A571",
+    "A116",
+    "A409",
+    "A685",
+    "A282",
+    "A969",
+    "A623",
+    "A233",
+    "A592",
+    "A383",
+    "A440",
+    "A289",
+    "A249",
+    "A301",
+    "A224",
+    "A508",
+    "A721",
+    "A029",
+    "A572",
+    "A245",
+    "A938",
+    "A773",
+    "A680",
+    "A711",
+    "A538",
+    "A921",
+    "A674",
+    "A699",
+    "A821",
+    "A307",
+    "A132",
+    "A189",
+    "A534",
+    "A358",
+    "A336",
+    "A509",
+    "A187",
+    "A820",
+    "A248",
+    "A250",
+    "A522",
+    "A151",
+    "A302",
+    "A275",
+    "A537",
+    "A201",
+    "A113",
+    "A433",
+    "A881"
+   ]
+  },
+  "numeric_M120": {
+   "labels": [
+    "710",
+    "107",
+    "118",
+    "920",
+    "645",
+    "331",
+    "119",
+    "98",
+    "643",
+    "817",
+    "714",
+    "333",
+    "618",
+    "76",
+    "398",
+    "357",
+    "351",
+    "619",
+    "91",
+    "27",
+    "1",
+    "523",
+    "84",
+    "60",
+    "730",
+    "69",
+    "416",
+    "678",
+    "745",
+    "427",
+    "900",
+    "203",
+    "350",
+    "758",
+    "383",
+    "902",
+    "90",
+    "477",
+    "175",
+    "904",
+    "433",
+    "401",
+    "608",
+    "430",
+    "905",
+    "723",
+    "245",
+    "336",
+    "37",
+    "309",
+    "295",
+    "743",
+    "976",
+    "859",
+    "389",
+    "142",
+    "133",
+    "682",
+    "13",
+    "244",
+    "319",
+    "754",
+    "5",
+    "224",
+    "445",
+    "155",
+    "655",
+    "970",
+    "410",
+    "835",
+    "578",
+    "653",
+    "325",
+    "656",
+    "274",
+    "97",
+    "32",
+    "214",
+    "105",
+    "559",
+    "22",
+    "784",
+    "631",
+    "864",
+    "514",
+    "593",
+    "851",
+    "688",
+    "660",
+    "279",
+    "243",
+    "994",
+    "727",
+    "62",
+    "764",
+    "841",
+    "378",
+    "773",
+    "916",
+    "15",
+    "341",
+    "153",
+    "161",
+    "411",
+    "999",
+    "587",
+    "213",
+    "417",
+    "777",
+    "519",
+    "159",
+    "943",
+    "704",
+    "586",
+    "572",
+    "829",
+    "256",
+    "47",
+    "52",
+    "636"
+   ]
+  },
+  "alpha2_M120": {
+   "labels": [
+    "VT",
+    "IX",
+    "VA",
+    "UQ",
+    "PZ",
+    "NM",
+    "KV",
+    "SZ",
+    "UI",
+    "FA",
+    "EN",
+    "UF",
+    "CD",
+    "RL",
+    "IF",
+    "BJ",
+    "DE",
+    "IO",
+    "AS",
+    "WJ",
+    "OV",
+    "FW",
+    "PT",
+    "CH",
+    "AX",
+    "AC",
+    "UB",
+    "RV",
+    "VG",
+    "AJ",
+    "YU",
+    "EW",
+    "FU",
+    "OA",
+    "CY",
+    "SD",
+    "HJ",
+    "CZ",
+    "PV",
+    "LS",
+    "ON",
+    "PP",
+    "ZY",
+    "VD",
+    "RZ",
+    "PW",
+    "RN",
+    "HO",
+    "JZ",
+    "SI",
+    "SU",
+    "WS",
+    "GI",
+    "UM",
+    "OF",
+    "VV",
+    "GH",
+    "JO",
+    "MP",
+    "ZB",
+    "AN",
+    "PO",
+    "KI",
+    "KT",
+    "DK",
+    "CR",
+    "SO",
+    "XO",
+    "MS",
+    "HL",
+    "DN",
+    "IC",
+    "QS",
+    "ES",
+    "SS",
+    "TU",
+    "OW",
+    "WE",
+    "EC",
+    "VR",
+    "LZ",
+    "YG",
+    "JL",
+    "XI",
+    "KG",
+    "HG",
+    "VI",
+    "FZ",
+    "NW",
+    "FE",
+    "UZ",
+    "KO",
+    "BZ",
+    "XZ",
+    "WC",
+    "PU",
+    "LA",
+    "EL",
+    "HI",
+    "TZ",
+    "VE",
+    "TO",
+    "GW",
+    "CQ",
+    "QO",
+    "XP",
+    "HV",
+    "LP",
+    "WL",
+    "PD",
+    "AP",
+    "XX",
+    "DZ",
+    "NE",
+    "IE",
+    "DB",
+    "FC",
+    "YW",
+    "AU",
+    "NB"
+   ]
+  },
+  "hex8_M120": {
+   "labels": [
+    "02a7f000",
+    "04745455",
+    "04df137e",
+    "0ba9cc03",
+    "0c9e7f90",
+    "0d91c61b",
+    "0eb0a3f0",
+    "1051e3c7",
+    "1080e0dd",
+    "161d0ee2",
+    "1867ff75",
+    "18c529c2",
+    "1cd034f8",
+    "1e377c45",
+    "1eaada9a",
+    "2100d41f",
+    "2a653bcb",
+    "2b9eea7c",
+    "2cf6dffc",
+    "302648fc",
+    "30866d3a",
+    "309d6744",
+    "316de2b0",
+    "33ec4b45",
+    "3523ac19",
+    "3612ffb4",
+    "3891d50b",
+    "38bc1d0b",
+    "399b12bf",
+    "39e27b04",
+    "3a7d58c3",
+    "3ba72e49",
+    "3c305b3e",
+    "3cfd4ecf",
+    "3ed1e511",
+    "43f9c509",
+    "49df8a15",
+    "4c8f15bf",
+    "4da365e9",
+    "4e0357ad",
+    "4f26fe32",
+    "51be4635",
+    "51fdf1e0",
+    "53b08b66",
+    "540c08bc",
+    "5656cfc5",
+    "5ebeae00",
+    "5f339652",
+    "6128b9ca",
+    "61876567",
+    "6933cda9",
+    "6cfe2694",
+    "6d369e42",
+    "6d6177dc",
+    "6ea5bf1a",
+    "6ea94c0a",
+    "6f07da30",
+    "74a6bc86",
+    "74ee82b2",
+    "79e59c56",
+    "7c355757",
+    "7d313b47",
+    "7f6ce8f6",
+    "7f8eebf4",
+    "8481e434",
+    "88e47de3",
+    "8955b71d",
+    "8a6e542f",
+    "8b6cd55e",
+    "8ce69af4",
+    "9276f0c7",
+    "95f741d8",
+    "966bb999",
+    "967ed135",
+    "9bd1007c",
+    "9ce1ba6e",
+    "9e385f00",
+    "9ffad57d",
+    "a2c3861c",
+    "a3326bed",
+    "a7229f5d",
+    "a77502da",
+    "a95dab2c",
+    "ad289632",
+    "ae7e74e9",
+    "b06f3d37",
+    "b39643fe",
+    "b3b9e165",
+    "b7368796",
+    "b93eea09",
+    "b98632a4",
+    "bc706f02",
+    "bfce406d",
+    "c177245f",
+    "c5745395",
+    "c8cd951d",
+    "ca3bf1da",
+    "cf8b0fbd",
+    "d41f1e78",
+    "d43bed0c",
+    "d73dbda5",
+    "d7a3ec48",
+    "d9f6071a",
+    "dca08004",
+    "dfad3f0b",
+    "e4a761cb",
+    "e71bf4de",
+    "e86a549e",
+    "ea2ffbc7",
+    "eb1048d2",
+    "ec440873",
+    "f0518787",
+    "f487f34a",
+    "f61fae43",
+    "fac1c091",
+    "faccf622",
+    "fb29d8b0",
+    "fc73eddf",
+    "fdf9d694",
+    "fe9e8f2e"
+   ]
+  }
+ }
+}
