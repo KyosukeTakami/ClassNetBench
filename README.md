@@ -36,8 +36,8 @@ twin on the T0 architecture, and runs the mechanism-recovery self-audit.
 | `src/` | simulator (`simulate.py`: architecture A = information · choice protocol · edge dynamics), policies (`llm_agent.py`: OpenAI / Anthropic / Google / local OpenAI-compatible / random twin / synthetic oracle) |
 | `classnetbench/` | dataset loaders (Knecht klas12b, Glasgow s50, synthetic presets), planted-mechanism generator, one-command runner |
 | `tools/` | density-conditioned component evaluation, null references, stratified permutation tests |
-| `tools/icml/` | architecture suite T0–T5 (`arch_defs.py`), twin calibration, identifiability matrix, mechanism recovery / confusion / scaling, surface-form probe, cross-provider and open-weight replication |
-| `icml/` | frozen inputs (rosters, per-model empirical score distributions, calibrated parameters per architecture × dataset, verbatim prompt instances) and the aggregated CSV/figures behind the paper's tables. The directory name is historical (internal workstream name); raw runs are not included |
+| `tools/iclr/` | architecture suite T0–T5 (`arch_defs.py`), twin calibration, identifiability matrix, mechanism recovery / confusion / scaling, surface-form probe, cross-provider and open-weight replication |
+| `iclr/` | frozen inputs (rosters, per-model empirical score distributions, calibrated parameters per architecture × dataset, verbatim prompt instances) and the aggregated CSV/figures behind the paper's tables. The directory name is historical (internal workstream name); raw runs are not included |
 | `docs/` | framework definitions (operational policy-identifiability, social attribution, principles P1–P5) and experiment design notes with results logs |
 
 ## Reproducing the paper's LLM cells
@@ -48,13 +48,13 @@ for the open-weight replication). Example — one critical cell on public data:
 
 ```bash
 export PYTHONHASHSEED=0
-python tools/icml/run_bench_arch.py --arch T3 --dataset glasgow_s50 --scorer gpt4omini --seeds 0,1,2,3,4
-python tools/icml/run_bench_arch.py --arch T3 --dataset glasgow_s50 --scorer twin:gpt4omini --seeds 0,1,2,3,4
-python tools/icml/bench_arch_eval.py
+python tools/iclr/run_bench_arch.py --arch T3 --dataset glasgow_s50 --scorer gpt4omini --seeds 0,1,2,3,4
+python tools/iclr/run_bench_arch.py --arch T3 --dataset glasgow_s50 --scorer twin:gpt4omini --seeds 0,1,2,3,4
+python tools/iclr/bench_arch_eval.py
 ```
 
 Provider SDKs are pinned in `requirements.txt`; model names are in
-`tools/icml/run_bench_arch.py`. Scripts expect to be run from the repository
+`tools/iclr/run_bench_arch.py`. Scripts expect to be run from the repository
 root (all paths are repo-relative).
 
 ## Data terms
@@ -69,4 +69,4 @@ rosters used by the surface-form probe are synthetic, not student names.
 
 ## License
 
-Code: MIT (see `LICENSE`). Frozen calibrations and aggregated results (`icml/`): CC BY 4.0.
+Code: MIT (see `LICENSE`). Frozen calibrations and aggregated results (`iclr/`): CC BY 4.0.
