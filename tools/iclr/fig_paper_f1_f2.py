@@ -125,7 +125,7 @@ def f1():
 
 
 ARCHS = ["T0", "T1", "T2", "T3", "T4", "T5"]
-ALAB = {"T0": "T0 standard", "T1": "T1 +volume", "T2": "T2 +traits",
+ALAB = {"T0": "T0 minimal", "T1": "T1 +volume", "T2": "T2 +traits",
         "T3": "T3 +memory", "T4": "T4 all", "T5": "T5 backbone"}
 COMPS = ["ks_degree", "d_modularity", "d_r_E_deg", "d_clustering",
          "d_assortativity", "d_isolation"]
@@ -169,9 +169,12 @@ def _draw(mat, flags, path, title=None, density=None):
         if density:
             a, t = density[arch]
             gap = a - t
-            if gap > 0.10:
+            # red: the LLM falls short of the observed edge count by at least
+            # 5 points more than its twin (T0/T1 gaps are < 1 point; the
+            # smallest flagged gap, T4, is 9.7 points)
+            if gap >= 0.05:
                 fill, tc, bold = "#e34948", "white", True
-            elif abs(gap) <= 0.10 and a > 0.10:
+            elif a > 0.10:
                 fill, tc, bold = "#e9e6dc", INK, False
             else:
                 fill, tc, bold = "#f4f3ee", INK2, False
