@@ -180,7 +180,7 @@ def _draw(mat, flags, path, title=None, density=None):
                 fill, tc, bold = "#f4f3ee", INK2, False
             ax.add_patch(plt.Rectangle((-0.47, y - 0.44), 0.94, 0.88, fc=fill, ec="white", lw=2))
             label = f"LLM \u2212{a:.0%}\ntwin \u2212{t:.0%}"
-            ax.text(0, y, label, ha="center", va="center", fontsize=6.6, color=tc,
+            ax.text(0, y, label, ha="center", va="center", fontsize=7.3, color=tc,
                     fontweight="bold" if bold else "normal", linespacing=1.1)
         for xi0, comp in enumerate(COMPS):
             xi = xi0 + off
@@ -189,15 +189,15 @@ def _draw(mat, flags, path, title=None, density=None):
             ax.add_patch(plt.Rectangle((xi - 0.47, y - 0.44), 0.94, 0.88, fc=fill, ec="white", lw=2))
             flag = flags.get((arch, comp), "") if code in ("+", "++") else ""
             ax.text(xi, y + (0.16 if flag else 0), label, ha="center", va="center",
-                    fontsize=6.6, color=tc, fontweight="bold" if bold else "normal", linespacing=1.1)
+                    fontsize=7.3, color=tc, fontweight="bold" if bold else "normal", linespacing=1.1)
             if flag:
-                ax.text(xi, y - 0.27, f"[{flag}]", ha="center", va="center", fontsize=5.8, color=tc)
+                ax.text(xi, y - 0.27, f"[{flag}]", ha="center", va="center", fontsize=6.4, color=tc)
     xt = (["distinct ties\nvs. observed"] if density else []) + [CLAB[c] for c in COMPS]
-    ax.set_xticks(range(ncol)); ax.set_xticklabels(xt, fontsize=7.6)
+    ax.set_xticks(range(ncol)); ax.set_xticklabels(xt, fontsize=8.4)
     if density:
         ax.axvline(0.5, color="white", lw=4)
         ax.axvline(0.5, color=INK2, lw=0.8, ls=":")
-    ax.set_yticks(range(len(ARCHS))); ax.set_yticklabels([ALAB[a] for a in reversed(ARCHS)], fontsize=7.8)
+    ax.set_yticks(range(len(ARCHS))); ax.set_yticklabels([ALAB[a] for a in reversed(ARCHS)], fontsize=8.6)
     ax.tick_params(length=0)
     if title:
         ax.set_title(title, fontsize=8, loc="left", color=INK2)
