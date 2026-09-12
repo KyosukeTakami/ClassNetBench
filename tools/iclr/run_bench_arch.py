@@ -5,7 +5,8 @@ Replication runs: critical architecture cells on public datasets.
 Usage:
   PYTHONHASHSEED=0 python tools/iclr/run_bench_arch.py \
       --arch T3 --dataset glasgow_s50 --scorer gpt4omini --seeds 0,1,2,3,4
-  ... --scorer twin:gpt4omini   (volume-matched random twin for that model)
+  ... --scorer twin:gpt4omini     (volume-matched random twin for that model)
+  ... --scorer twinemp:gpt4omini  (scale-matched twin: empirical scores for every arch)
 
 Outputs: results/iclr/bench_runs/{arch}_{model}_{llm|twin}_{dataset}/seed{s}/
 Fallback rates logged per run; uses bench_calib best params + dataset
@@ -57,14 +58,26 @@ def main():
         params = json.load(f)
     params["trait_keys"] = ds["traits"]
 
-    is_twin = args.scorer.startswith("twin:")
+    # scorer: model_key | twin:model_key | twinemp:model_key
+    #   twin    = volume-matched random twin as reported in the paper (Uniform(0,1)
+    #             scores for fixed-volume archs; empirical scores + logged counts
+    #             where a score threshold binds)
+    #   twinemp = scale-matched twin: empirical scores for every architecture
+    #             (recommended when the calibrated weight rule is score-based;
+    #             tools/iclr/scale_matched_twin.py reports the check)
+    is_twin = args.scorer.startswith(("twin:", "twinemp:"))
+    scale_matched = args.scorer.startswith("twinemp:")
     mkey = args.scorer.split(":", 1)[1] if is_twin else args.scorer
     if mkey not in MODELS:
         raise SystemExit(f"unknown model {mkey}")
 
-    tag = f"{args.arch}_{mkey}_{'twin' if is_twin else 'llm'}_{args.dataset}"
+    kind = "llm" if not is_twin else ("twinemp" if scale_matched else "twin")
+    tag = f"{args.arch}_{mkey}_{kind}_{args.dataset}"
     if is_twin:
         provider, model = "random", "none"
+        if scale_matched:
+            params["twin_score_dist_file"] = os.path.join(
+                ROOT, f"iclr/twin_score_dist_{mkey}.json")
         if params.get("choice_mode") == "variable":
             # volume matching from this cell's LLM runs
             cf = os.path.join(ROOT, "results/iclr/bench_runs",

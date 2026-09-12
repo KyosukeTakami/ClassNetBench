@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # ws2 architecture runs.
-# Usage: tools/iclr/run_arch.sh <arch:T0..T5> <scorer:llm|twin> [seeds="0 1 2 3 4"]
+# Usage: tools/iclr/run_arch.sh <arch:T0..T5> <scorer:llm|twin|twinemp|llmperm> [seeds="0 1 2 3 4"]
+#   twinemp: scale-matched twin (empirical scores for every arch; see scale_matched_twin.py)
 #   llm : gpt-4o-mini with the arch's twin-calibrated params
 #   twin: random-score twin. For variable-mode archs the twin is VOLUME-MATCHED:
 #         per-decision counts drawn from the arch's LLM runs (must exist first);
@@ -30,6 +31,10 @@ run_one () {
     local prov="--llm.provider random"
     local mode
     mode=$($PY -c "import json;print(json.load(open('$best')).get('choice_mode','topk'))")
+    if [ "$SCORER" = "twinemp" ]; then
+      # scale-matched twin: empirical scores for every architecture
+      extra="--param.twin_score_dist_file $SDIST"
+    fi
     if [ "$mode" = "variable" ]; then
       # volume-matched counts pooled from this arch's LLM runs for this class
       local cf="results/iclr/arch_runs/counts_${ARCH}_${c}.json"
