@@ -147,7 +147,7 @@ gate signal.
    39-candidate pool are extreme order statistics (~1.0), making theta inert
    for the twin but binding for the LLM. Twins therefore score i.i.d. from
    the frozen empirical gpt-4o-mini score distribution
-   (`icml/twin_score_dist_gpt4omini.json`, 20,480 scores pooled from the ws3
+   (`iclr/twin_score_dist_gpt4omini.json`, 20,480 scores pooled from the ws3
    probe). The twin randomizes IDENTITY, not score scale.
 4. Calibration status: T0/T3/T5 calibrated (twin, 100 trials x 3 reps x 4
    classes); T1/T2/T4 recalibrated after amendments 2-3.

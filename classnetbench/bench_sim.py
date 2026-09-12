@@ -17,7 +17,7 @@ import sys
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-for p in ["classnetbench", "src", os.path.join("tools", "icml")]:
+for p in ["classnetbench", "src", os.path.join("tools", "iclr")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 
 from datasets import load  # noqa: E402
@@ -45,13 +45,13 @@ def main():
     params.update(ARCHS[args.arch])
     if params.get("choice_mode") == "variable":
         params["twin_score_dist_file"] = os.path.join(
-            ROOT, "icml/twin_score_dist_gpt4omini.json")
+            ROOT, "iclr/twin_score_dist_gpt4omini.json")
     if args.params:
         with open(args.params) as f:
             params.update(json.load(f))
 
     for seed in [int(s) for s in args.seeds.split(",")]:
-        outdir = os.path.join(ROOT, "results/icml/bench_runs",
+        outdir = os.path.join(ROOT, "results/iclr/bench_runs",
                               f"{args.dataset}_{args.arch}_{args.scorer}",
                               f"seed{seed}")
         os.makedirs(outdir, exist_ok=True)

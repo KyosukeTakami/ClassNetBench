@@ -11,7 +11,7 @@ __pycache__/
 data_public/raw/
 
 # raw simulation runs (reproducible from code)
-results/icml/bench_runs/
+results/iclr/bench_runs/
 results/paper/
 
 # OS / editor

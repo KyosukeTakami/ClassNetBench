@@ -177,7 +177,7 @@ step 5(a) is one extra LLM arm for winning cells; 5(b) is simulator-free.
 | P5 | two-space permutation + probe | labels-not-students (0.78 vs 0.01); artifact load model-dependent (names universal, IDs OpenAI/Gemini, hex ≈ safe except 5.4-nano) |
 
 Pre-registered predictions vs outcomes are logged in
-`icml/architecture_comparison_design.md` §2/§12 — including the two misses
+`iclr/architecture_comparison_design.md` §2/§12 — including the two misses
 (T1 volume prediction; T4 best-case prediction), which the framework
 explains post hoc via P2 (protocol cost) and P4 (interference).
 

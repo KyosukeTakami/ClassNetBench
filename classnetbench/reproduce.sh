@@ -19,10 +19,10 @@ echo "== [3/4] twin-architecture smoke (T0 on s50) =="
 $PY classnetbench/bench_sim.py --dataset glasgow_s50 --arch T0 \
     --scorer random --seeds 0,1,2
 $PY classnetbench/run_bench.py --dataset glasgow_s50 --nrep 50 \
-    --runs "results/icml/bench_runs/glasgow_s50_T0_random/seed*" \
+    --runs "results/iclr/bench_runs/glasgow_s50_T0_random/seed*" \
     --runs_label T0_twin
 
 echo "== [4/4] mechanism-recovery validation (self-audit) =="
-$PY tools/icml/mechanism_recovery.py
+$PY tools/iclr/mechanism_recovery.py
 
 echo "== reproduction complete =="
