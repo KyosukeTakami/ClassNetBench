@@ -145,12 +145,42 @@ STYLE = {  # code -> (fill, label, text color, bold)
 }
 
 
-def _draw(mat, flags, path, title=None):
-    fig, ax = plt.subplots(figsize=(6.4, 2.9))
-    ax.set_xlim(-0.5, len(COMPS) - 0.5); ax.set_ylim(-0.5, len(ARCHS) - 0.5)
+def _density_col(D):
+    """Edge-volume shortfall per architecture (mean over 20 runs) for the LLM
+    and its twin: fraction of m_obs missing when a run has fewer distinct
+    edges than the observed network (density_shortfall.csv)."""
+    import pandas as pd
+    sh = pd.read_csv(os.path.join(D, "density_shortfall.csv"))
+    out = {}
+    for arch in ARCHS:
+        a = sh[(sh.arch == arch) & (sh.scorer == "llm")]["shortfall"].mean()
+        t = sh[(sh.arch == arch) & (sh.scorer == "twin")]["shortfall"].mean()
+        out[arch] = (a, t)
+    return out
+
+
+def _draw(mat, flags, path, title=None, density=None):
+    ncol = len(COMPS) + (1 if density else 0)
+    off = 1 if density else 0
+    fig, ax = plt.subplots(figsize=(6.4 + (1.05 if density else 0), 2.9))
+    ax.set_xlim(-0.5, ncol - 0.5); ax.set_ylim(-0.5, len(ARCHS) - 0.5)
     for yi, arch in enumerate(ARCHS):
         y = len(ARCHS) - 1 - yi
-        for xi, comp in enumerate(COMPS):
+        if density:
+            a, t = density[arch]
+            gap = a - t
+            if gap > 0.10:
+                fill, tc, bold = "#e34948", "white", True
+            elif abs(gap) <= 0.10 and a > 0.10:
+                fill, tc, bold = "#e9e6dc", INK, False
+            else:
+                fill, tc, bold = "#f4f3ee", INK2, False
+            ax.add_patch(plt.Rectangle((-0.47, y - 0.44), 0.94, 0.88, fc=fill, ec="white", lw=2))
+            label = f"LLM \u2212{a:.0%}\ntwin \u2212{t:.0%}"
+            ax.text(0, y, label, ha="center", va="center", fontsize=6.6, color=tc,
+                    fontweight="bold" if bold else "normal", linespacing=1.1)
+        for xi0, comp in enumerate(COMPS):
+            xi = xi0 + off
             code = str(mat.loc[arch, comp]) if arch in mat.index else "?"
             fill, label, tc, bold = STYLE.get(code, STYLE["?"])
             ax.add_patch(plt.Rectangle((xi - 0.47, y - 0.44), 0.94, 0.88, fc=fill, ec="white", lw=2))
@@ -159,7 +189,11 @@ def _draw(mat, flags, path, title=None):
                     fontsize=6.6, color=tc, fontweight="bold" if bold else "normal", linespacing=1.1)
             if flag:
                 ax.text(xi, y - 0.27, f"[{flag}]", ha="center", va="center", fontsize=5.8, color=tc)
-    ax.set_xticks(range(len(COMPS))); ax.set_xticklabels([CLAB[c] for c in COMPS], fontsize=7.6)
+    xt = (["distinct ties\nvs. observed"] if density else []) + [CLAB[c] for c in COMPS]
+    ax.set_xticks(range(ncol)); ax.set_xticklabels(xt, fontsize=7.6)
+    if density:
+        ax.axvline(0.5, color="white", lw=4)
+        ax.axvline(0.5, color=INK2, lw=0.8, ls=":")
     ax.set_yticks(range(len(ARCHS))); ax.set_yticklabels([ALAB[a] for a in reversed(ARCHS)], fontsize=7.8)
     ax.tick_params(length=0)
     if title:
@@ -177,7 +211,7 @@ def f2():
     mat = pd.read_csv(os.path.join(D, "density_attribution_matrix.csv"), index_col=0)
     fl = pd.read_csv(os.path.join(D, "density_attribution_flags.csv"))
     flags = {(r.arch, r.component): r.flag.replace("perm-robust", "perm.-robust") for r in fl.itertuples()}
-    _draw(mat, flags, os.path.join(OUT, "fig_matrix.pdf"))
+    _draw(mat, flags, os.path.join(OUT, "fig_matrix.pdf"), density=_density_col(D))
     # appendix: observed-density projection (pre-audit reading)
     mat0 = pd.read_csv(os.path.join(D, "attribution_matrix.csv"), index_col=0)
     flags0 = {("T3", "d_modularity"): "perm.-robust", ("T2", "d_clustering"): "perm.-robust",

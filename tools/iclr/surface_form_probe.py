@@ -67,6 +67,9 @@ def main():
     ap.add_argument("--persona", action="store_true",
                     help="attach synthetic persona z-scores (secondary condition)")
     ap.add_argument("--outdir", default="results/iclr/surface_form")
+    ap.add_argument("--score_all", action="store_true",
+                    help="forced full scoring: top_k = L and the prompt requires one score per "
+                         "candidate (position-bias control condition)")
     args = ap.parse_args()
 
     mkey = ALIASES.get(args.model, args.model)
@@ -75,13 +78,14 @@ def main():
     provider, api_model = MODELS[mkey]
     roster = load_roster(args.format, args.L)
 
+    top_k = args.L if args.score_all else TOP_K
     cfg = LLMConfig(provider=provider, model=api_model, temperature=0.0,
-                    top_p=1.0, max_tokens=512, seed=0)
+                    top_p=1.0, max_tokens=(2048 if args.score_all else 512), seed=0)
     llm = build_llm(cfg)
 
     outdir = os.path.join(ROOT, args.outdir)
     os.makedirs(outdir, exist_ok=True)
-    suffix = "_persona" if args.persona else ""
+    suffix = ("_persona" if args.persona else "") + ("_all" if args.score_all else "")
     out = os.path.join(outdir,
                        f"decisions_{mkey}_{args.format}_L{args.L}{suffix}.csv")
 
@@ -91,7 +95,7 @@ def main():
     with open(out, "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["block", "decision", "self_label", "pool_ordered",
-                    "chosen_ranked", "scores", "failed"])
+                    "chosen_ranked", "scores", "failed", "n_returned"])
         for block in range(R_BLOCKS):
             rng = random.Random(BASE_SEED + 1000 * block
                                 + hash((args.format, args.L)) % 997)
@@ -108,11 +112,13 @@ def main():
                     "llm_include_params": False,
                     "llm_id_permute": False,
                 }
+                if args.score_all:
+                    ctx["choice_mode"] = "score_all"
                 if args.persona:
                     prng = random.Random(BASE_SEED + 77 * (block * per_block + d))
                     for k in ["BFI_E_z", "BFI_A_z", "BFI_C_z", "BFI_N_z", "BFI_O_z"]:
                         ctx[k] = round(prng.gauss(0, 1), 3)
-                scores = llm.score_candidates(ctx, pool, TOP_K)
+                scores = llm.score_candidates(ctx, pool, top_k)
                 failed = bool(ctx.get("llm_fallback", False))
                 if failed:
                     n_fail += 1
@@ -120,7 +126,7 @@ def main():
                 w.writerow([block, d, self_label, "|".join(pool),
                             "|".join(scores.keys()),
                             "|".join(f"{v:.3f}" for v in scores.values()),
-                            int(failed)])
+                            int(failed), int(ctx.get("llm_n_returned", len(scores)))])
             f.flush()
             done = (block + 1) * per_block
             print(f"[{mkey} {args.format} L{args.L}] block {block + 1}/{R_BLOCKS} "

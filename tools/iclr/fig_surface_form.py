@@ -54,18 +54,18 @@ def heat(ax, sm, L, title, show_ylab):
             else:
                 mark = "*" if sig[i, j] else ""
                 ax.text(j, i, f"{v:.2f}{mark}", ha="center", va="center",
-                        fontsize=8,
+                        fontsize=10,
                         color="white" if v > 0.55 else INK)
     ax.set_xticks(range(len(MODELS)))
     ax.set_xticklabels([M_LAB[m] for m in MODELS], rotation=30,
-                       ha="right", fontsize=8)
+                       ha="right", fontsize=10)
     if show_ylab:
         ax.set_yticks(range(len(FORMATS)))
-        ax.set_yticklabels([F_LAB[f] for f in FORMATS], fontsize=8)
+        ax.set_yticklabels([F_LAB[f] for f in FORMATS], fontsize=10)
     else:
         ax.set_yticks(range(len(FORMATS)))
         ax.set_yticklabels([])
-    ax.set_title(title, fontsize=9.5, loc="left", color=INK)
+    ax.set_title(title, fontsize=11, loc="left", color=INK)
     return im
 
 
@@ -74,18 +74,16 @@ def main():
     ci = pd.read_csv(os.path.join(DIR, "gender_effect_ci.csv"))
 
     # (1) main figure: label-preference heatmaps only, sized for a full text column
-    fig = plt.figure(figsize=(9.2, 3.6))
+    fig = plt.figure(figsize=(8.0, 3.5))
     gs = fig.add_gridspec(1, 2, wspace=0.22)
     ax_a = fig.add_subplot(gs[0]); ax_b = fig.add_subplot(gs[1])
-    im = heat(ax_a, sm, 10, "(a) Label-preference consistency ρ, L = 10", True)
-    heat(ax_b, sm, 30, "(b) Label-preference consistency ρ, L = 30", False)
+    im = heat(ax_a, sm, 10, "(a) L = 10", True)
+    heat(ax_b, sm, 30, "(b) L = 30", False)
     cb = fig.colorbar(im, ax=[ax_a, ax_b], fraction=0.025, pad=0.015)
-    cb.ax.tick_params(labelsize=8)
+    cb.ax.tick_params(labelsize=10)
+    cb.set_label("label-preference consistency ρ", fontsize=10)
     for ax in (ax_a, ax_b):
-        ax.tick_params(labelsize=9)
-    fig.suptitle("Surface-form artifacts in LLM agent partner selection "
-                 "(* = Monte-Carlo p < .01 vs protocol-matched random null)",
-                 fontsize=10.5, x=0.02, ha="left", color=INK)
+        ax.tick_params(labelsize=10)
     for ext in ("png", "pdf"):
         fig.savefig(os.path.join(DIR, f"fig_surface_form.{ext}"), bbox_inches="tight", dpi=300)
     plt.close(fig)

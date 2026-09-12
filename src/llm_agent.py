@@ -130,6 +130,9 @@ class APILLMBase(BaseLLM):
             volume_line = ("- Provide between 0 and top_k items, sorted by descending score. "
                            "Include ONLY candidates you would plausibly interact with; "
                            'return an empty list ({"scores": []}) if none.\n')
+        elif payload.get("choice_mode") == "score_all":
+            volume_line = ("- Score EVERY candidate: return exactly one entry per candidate id "
+                           "(top_k equals the number of candidates), sorted by descending score.\n")
         else:
             volume_line = "- Provide up to top_k items, sorted by descending score.\n"
         return (
@@ -240,8 +243,8 @@ class APILLMBase(BaseLLM):
             "top_k": int(top_k),
         })
         choice_mode = str(agent_ctx.get("choice_mode", "topk"))
-        if choice_mode == "variable_prompt":
-            payload["choice_mode"] = "variable_prompt"
+        if choice_mode in ("variable_prompt", "score_all"):
+            payload["choice_mode"] = choice_mode
 
         # ★ ここが重要：paramsは「後から条件付きで」追加
         if include_params:
@@ -266,6 +269,7 @@ class APILLMBase(BaseLLM):
                 if cid in valid:
                     real = cid if inv is None else inv[cid]
                     out[str(real)] = max(0.0, min(1.0, float(sc)))
+            agent_ctx["llm_n_returned"] = len(out)  # before zero-padding
 
             # 足りない分は0埋め（variable_prompt モードでは埋めない: 空選択を許容。
             # threshold 型 "variable" は 0.0 埋めが閾値で落ちるため無害）
