@@ -1,7 +1,7 @@
-# tools/iclr/arch_defs.py
+# tools/experiments/arch_defs.py
 """
 Architecture definitions for ws2 (single source of truth for the calibrator,
-the run scripts, and the analysis). See iclr/architecture_comparison_design.md.
+the run scripts, and the analysis). See docs/architecture_comparison_design.md.
 
 Axes: I = alter traits, C = variable choice volume, M = interaction history,
 B = fitted-quota backbone.

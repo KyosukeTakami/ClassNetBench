@@ -1,4 +1,4 @@
-# tools/iclr/scale_matched_twin.py
+# tools/experiments/scale_matched_twin.py
 """
 Scale-matched twin check for the fixed-volume architectures (T0, T3, T5).
 
@@ -15,11 +15,11 @@ scores drawn i.i.d. from the audited model's empirical score sample instead
 and re-tests LLM vs twin at matched edge counts.
 
 Runs (skipped if present):
-  in-vivo : results/iclr/arch_runs/{T0,T3,T5}_twinemp_{A..D}/seed{0..4}
-  public  : results/iclr/bench_runs/{T0,T3,T5}_{model}_twinemp_{dataset}/seed{s}
+  in-vivo : results/experiments/arch_runs/{T0,T3,T5}_twinemp_{A..D}/seed{0..4}
+  public  : results/experiments/bench_runs/{T0,T3,T5}_{model}_twinemp_{dataset}/seed{s}
 Outputs:
-  iclr/arch_eval/scale_matched_twin_tests.csv          (in-vivo, per arch x component)
-  iclr/bench_replication/scale_matched_twin_bench.csv  (public, per arch x model x dataset x component)
+  experiments/arch_eval/scale_matched_twin_tests.csv          (in-vivo, per arch x component)
+  experiments/bench_replication/scale_matched_twin_bench.csv  (public, per arch x model x dataset x component)
 """
 import glob
 import json
@@ -31,7 +31,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0", "run with PYTHONHASHSEED=0"
 
@@ -49,8 +49,8 @@ SEEDS_INVIVO = [0, 1, 2, 3, 4]
 PUBLIC = {"gpt4omini": [0, 1, 2, 3, 4], "claude_haiku45": [0, 1, 2, 3, 4],
           "gemini36flash": [0, 1, 2, 3, 4], "qwen3_32b": [0, 1]}
 DATASETS = ["knecht_klas12b", "glasgow_s50"]
-ARCH_RUNS = os.path.join(ROOT, "results", "iclr", "arch_runs")
-BENCH_RUNS = os.path.join(ROOT, "results", "iclr", "bench_runs")
+ARCH_RUNS = os.path.join(ROOT, "results", "experiments", "arch_runs")
+BENCH_RUNS = os.path.join(ROOT, "results", "experiments", "bench_runs")
 N_PERM = 10_000
 
 
@@ -59,7 +59,7 @@ def distinct(e):
 
 
 def score_dist_file(model):
-    return os.path.join(ROOT, "iclr", f"twin_score_dist_{model}.json")
+    return os.path.join(ROOT, "experiments", f"twin_score_dist_{model}.json")
 
 
 def run_twin(nodes, edges, outdir, params, seed):
@@ -90,7 +90,7 @@ def invivo():
         G_obs = nx.Graph(); G_obs.add_nodes_from(ids); G_obs.add_edges_from(undirected_edge_set(edges))
         m_obs = G_obs.number_of_edges(); obs_c = graph_components(G_obs, nodes)
         for arch in FIXED:
-            with open(os.path.join(ROOT, "results/iclr/arch_calib", f"{arch}_{c}", "best_params.json")) as f:
+            with open(os.path.join(ROOT, "results/experiments/arch_calib", f"{arch}_{c}", "best_params.json")) as f:
                 params = json.load(f)
             assert params.get("choice_mode", "topk") == "topk"
             params["twin_score_dist_file"] = score_dist_file("gpt4omini")
@@ -114,9 +114,9 @@ def invivo():
                                  **component_errors(cc, obs_c)})
         print(f"[in-vivo {c}] done", flush=True)
     df = pd.DataFrame(rows)
-    df.to_csv(os.path.join(ROOT, "iclr", "arch_eval", "scale_matched_twin_eval.csv"), index=False)
+    df.to_csv(os.path.join(ROOT, "experiments", "arch_eval", "scale_matched_twin_eval.csv"), index=False)
 
-    orig = pd.read_csv(os.path.join(ROOT, "iclr", "arch_eval", "density_sens_tests.csv"))
+    orig = pd.read_csv(os.path.join(ROOT, "experiments", "arch_eval", "density_sens_tests.csv"))
     rng = np.random.default_rng(11)
     tests = []
     for comp in COMPONENTS:
@@ -151,7 +151,7 @@ def invivo():
     T["detected_orig"] = T["orig_p_holm_two_sided"] < .05
     T["detected_scale_matched"] = T["p_holm_two_sided"] < .05
     T["verdict_changed"] = T["detected_orig"] != T["detected_scale_matched"]
-    T.to_csv(os.path.join(ROOT, "iclr", "arch_eval", "scale_matched_twin_tests.csv"), index=False)
+    T.to_csv(os.path.join(ROOT, "experiments", "arch_eval", "scale_matched_twin_tests.csv"), index=False)
     return T
 
 
@@ -163,7 +163,7 @@ def public():
         G_obs = nx.Graph(); G_obs.add_nodes_from(ids); G_obs.add_edges_from(undirected_edge_set(ds["edges"]))
         m_obs = G_obs.number_of_edges(); obs_c = graph_components(G_obs, nodes, focal=ds["focal_trait"])
         for arch in FIXED:
-            with open(os.path.join(ROOT, "results/iclr/bench_calib", f"{arch}_{dsname}", "best_params.json")) as f:
+            with open(os.path.join(ROOT, "results/experiments/bench_calib", f"{arch}_{dsname}", "best_params.json")) as f:
                 base = json.load(f)
             base["trait_keys"] = ds["traits"]
             for model, seeds in PUBLIC.items():
@@ -189,7 +189,7 @@ def public():
                                      **component_errors(cc, obs_c)})
         print(f"[public {dsname}] done", flush=True)
     df = pd.DataFrame(rows)
-    df.to_csv(os.path.join(ROOT, "iclr", "bench_replication", "scale_matched_twin_bench_eval.csv"), index=False)
+    df.to_csv(os.path.join(ROOT, "experiments", "bench_replication", "scale_matched_twin_bench_eval.csv"), index=False)
     rng = np.random.default_rng(12)
     tests = []
     for (dsname, arch, model), d0 in df.groupby(["dataset", "arch", "model"]):
@@ -219,7 +219,7 @@ def public():
     T["detected_orig"] = T["p_holm_llm_vs_twin"] < .05
     T["detected_scale_matched"] = T["p_holm_llm_vs_twinemp"] < .05
     T["verdict_changed"] = T["detected_orig"] != T["detected_scale_matched"]
-    T.to_csv(os.path.join(ROOT, "iclr", "bench_replication", "scale_matched_twin_bench.csv"), index=False)
+    T.to_csv(os.path.join(ROOT, "experiments", "bench_replication", "scale_matched_twin_bench.csv"), index=False)
     return T
 
 

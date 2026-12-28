@@ -1,17 +1,17 @@
-# tools/iclr/attribution_direct.py
+# tools/experiments/attribution_direct.py
 """
 Direct social-attribution test: does the LABEL-PERMUTED policy still improve
 on the twin?  (Non-significance of LLM vs permuted-LLM is not evidence of
 attribution; the permuted policy must itself beat the twin.)
 
-Reads iclr/arch_eval/arch_conditional_eval.csv (models {arch}_llm, {arch}_twin,
+Reads experiments/arch_eval/arch_conditional_eval.csv (models {arch}_llm, {arch}_twin,
 {arch}_llmperm).  For each (arch with a permutation arm, component):
   - permuted-LLM vs twin: one-sided stratified permutation p (Holm within
     component family), Cliff's delta, site consistency, pooled difference with
     90% site-stratified bootstrap CI;
   - LLM vs permuted-LLM: pooled difference with 90% CI (how much of the gain
     the labels carried).
-Output: iclr/arch_eval/attribution_direct.csv
+Output: experiments/arch_eval/attribution_direct.csv
 """
 import os
 import sys
@@ -26,7 +26,7 @@ from audit_common import strat_perm_test, cliffs_delta_by_class, holm  # noqa: E
 CLASSES = ["A", "B", "C", "D"]
 COMPONENTS = ["ks_degree", "d_modularity", "d_r_E_deg", "d_clustering",
               "d_assortativity", "d_isolation"]
-OUT = os.path.join(ROOT, "iclr", "arch_eval")
+OUT = os.path.join(ROOT, "experiments", "arch_eval")
 
 
 def boot_ci(da, db, col, rng, n=5000, level=0.90):

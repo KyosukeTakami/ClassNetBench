@@ -1,4 +1,4 @@
-# tools/iclr/mechanism_recovery.py
+# tools/experiments/mechanism_recovery.py
 """
 Audit validation on ground truth: does the Simulator Identifiability Audit
 certify a KNOWN mechanism's component signature — and nothing else?
@@ -26,7 +26,7 @@ the target. Certification rule identical to the main audit: beats ER AND twin,
 Holm within policy row, plus direction consistency (here: seed-majority).
 Components: the six audit components + directed reciprocity (policy/twin only).
 
-All CPU (no API). Output: iclr/mechanism_recovery/{recovery_eval.csv,
+All CPU (no API). Output: experiments/mechanism_recovery/{recovery_eval.csv,
 recovery_matrix.csv}; prints the recovery table.
 """
 import json
@@ -38,7 +38,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
@@ -51,7 +51,7 @@ from run_conditional_eval import (graph_components, component_errors,  # noqa: E
                                   project_topm)
 from audit_common import holm  # noqa: E402
 
-OUT = os.path.join(ROOT, "iclr", "mechanism_recovery")
+OUT = os.path.join(ROOT, "experiments", "mechanism_recovery")
 COMPONENTS = ["ks_degree", "d_modularity", "d_r_E_deg", "d_clustering",
               "d_assortativity", "d_isolation", "d_reciprocity"]
 
@@ -93,7 +93,7 @@ def target_from_run(ds, outdir):
 
 
 def run_side(ds, provider, model, seed, params):
-    outdir = os.path.join(ROOT, "results/iclr/mech_recovery",
+    outdir = os.path.join(ROOT, "results/experiments/mech_recovery",
                           f"{model}_{ds['name']}_{provider}", f"seed{seed}")
     os.makedirs(outdir, exist_ok=True)
     if not os.path.isfile(os.path.join(outdir, "edges_sim.csv")):

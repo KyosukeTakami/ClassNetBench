@@ -1,4 +1,4 @@
-# tools/iclr/density_sensitivity.py
+# tools/experiments/density_sensitivity.py
 """
 PRIMARY density-matched evaluation of the in-vivo grid (three-stage matrix
 at a common edge count), plus the edge-shortfall disclosure.
@@ -28,7 +28,7 @@ Stage 2 (direction): improving (one-sided Holm p<.05 vs twin, >=3/4 sites;
 Stage 3 (label-permutation robustness): for improving cells, does the
 permuted policy itself beat the twin at m* (one-sided, Holm; 90% CI)?
 
-Outputs (iclr/arch_eval/):
+Outputs (experiments/arch_eval/):
   density_sens_eval.csv, density_sens_tests.csv, density_shortfall.csv,
   density_mstar.csv, density_attribution_matrix.csv, density_attribution_flags.csv,
   density_raw_tests.csv, t3_pre_post.csv
@@ -41,7 +41,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.join(ROOT, "tools")); sys.path.insert(0, os.path.join(ROOT, "tools", "iclr"))
+sys.path.insert(0, os.path.join(ROOT, "tools")); sys.path.insert(0, os.path.join(ROOT, "tools", "experiments"))
 from run_conditional_eval import graph_components, component_errors, project_topm  # noqa: E402
 from run_null_baselines import load_class, undirected_edge_set, sample_er  # noqa: E402
 from audit_common import strat_perm_test, cliffs_delta_by_class, holm  # noqa: E402
@@ -49,8 +49,8 @@ from audit_common import strat_perm_test, cliffs_delta_by_class, holm  # noqa: E
 CLASSES = ["A", "B", "C", "D"]
 ARCHS = ["T0", "T1", "T2", "T3", "T4", "T5"]
 COMPONENTS = ["ks_degree", "d_modularity", "d_r_E_deg", "d_clustering", "d_assortativity", "d_isolation"]
-OUT = os.path.join(ROOT, "iclr", "arch_eval")
-RUNS = os.path.join(ROOT, "results", "iclr", "arch_runs")
+OUT = os.path.join(ROOT, "experiments", "arch_eval")
+RUNS = os.path.join(ROOT, "results", "experiments", "arch_runs")
 N_BOOT = 5000
 
 

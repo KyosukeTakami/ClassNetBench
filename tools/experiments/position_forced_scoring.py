@@ -1,4 +1,4 @@
-# tools/iclr/position_forced_scoring.py
+# tools/experiments/position_forced_scoring.py
 """
 Positional bias under FORCED FULL SCORING (control condition for the
 surface-form probe).
@@ -25,8 +25,8 @@ Per model (classroom_id, L = 30, N = 320):
                     truncated protocol, reported alongside)
   mean_score_by_pos mean score at each presented position (CSV)
 
-Outputs: iclr/surface_form/position_forced_scoring.csv,
-         iclr/surface_form/position_forced_scoring_by_pos.csv
+Outputs: experiments/surface_form/position_forced_scoring.csv,
+         experiments/surface_form/position_forced_scoring_by_pos.csv
 """
 import os
 import sys
@@ -36,8 +36,8 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-RUNS = os.path.join(ROOT, "results", "iclr", "surface_form")
-OUT = os.path.join(ROOT, "iclr", "surface_form")
+RUNS = os.path.join(ROOT, "results", "experiments", "surface_form")
+OUT = os.path.join(ROOT, "experiments", "surface_form")
 MODELS = ["gpt4omini", "gpt54nano", "claude_haiku45", "claude_sonnet5", "gemini36flash"]
 L = 30
 

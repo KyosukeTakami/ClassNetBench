@@ -8,9 +8,9 @@ evaluates simulation run directories against them, component-wise.
 
 Usage:
   PYTHONHASHSEED=0 python classnetbench/run_bench.py --dataset glasgow_s50
-  ... --runs "results/iclr/bench_runs/s50_T0_twin/seed*"   (optional)
+  ... --runs "results/experiments/bench_runs/s50_T0_twin/seed*"   (optional)
 
-Outputs: results/iclr/bench/{dataset}/
+Outputs: results/experiments/bench/{dataset}/
   targets.json, reference_eval.csv (+ run_eval.csv if --runs given)
 """
 import argparse
@@ -59,7 +59,7 @@ def main():
     m_obs = G_obs.number_of_edges()
     obs_c = graph_components(G_obs, nodes, focal=focal)
 
-    outdir = os.path.join(ROOT, "results/iclr/bench", args.dataset)
+    outdir = os.path.join(ROOT, "results/experiments/bench", args.dataset)
     os.makedirs(outdir, exist_ok=True)
     targets = {"n_nodes": len(ids), "n_edges_undirected": m_obs,
                "density": 2 * m_obs / (len(ids) * (len(ids) - 1)),

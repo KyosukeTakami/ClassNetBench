@@ -1,4 +1,4 @@
-# tools/iclr/fig_surface_form.py
+# tools/experiments/fig_surface_form.py
 """
 Summary figure for the surface-form bias grid (ICML ws3).
 
@@ -8,7 +8,7 @@ Panels:
   (c) gender effect: F/M chosen-rate ratio per model x name set
 Style follows the project's caeai_analysis conventions.
 
-Output: iclr/surface_form/fig_surface_form.{png,pdf}
+Output: experiments/surface_form/fig_surface_form.{png,pdf}
 """
 import os
 import sys
@@ -21,7 +21,7 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 from audit_common import PAL, GRAY, INK, INK2, style_axis  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 
-DIR = os.path.join(ROOT, "iclr", "surface_form")
+DIR = os.path.join(ROOT, "experiments", "surface_form")
 
 FORMATS = ["names_en", "names_ja", "classroom_id", "numeric", "alpha2", "hex8"]
 F_LAB = {"names_en": "names (EN)", "names_ja": "names (JA)",

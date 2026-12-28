@@ -1,12 +1,12 @@
-# tools/iclr/density_sensitivity_bench.py
+# tools/experiments/density_sensitivity_bench.py
 """
 Density-matched sensitivity analysis for the public-data replication cells
 (same logic as density_sensitivity.py; single-site run-level permutation).
 
 For each (arch, model, dataset): m* = min distinct-edge count over that cell's
 LLM and twin runs; every run is projected to m*; ER sampled at m*.
-Outputs: iclr/bench_replication/density_sens_bench.csv (tests) and
-         iclr/bench_replication/density_shortfall_bench.csv
+Outputs: experiments/bench_replication/density_sens_bench.csv (tests) and
+         experiments/bench_replication/density_shortfall_bench.csv
 """
 import glob
 import os
@@ -17,7 +17,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 from datasets import load  # noqa: E402
@@ -25,8 +25,8 @@ from run_null_baselines import undirected_edge_set, sample_er  # noqa: E402
 from run_conditional_eval import graph_components, component_errors, project_topm  # noqa: E402
 from mechanism_recovery import perm_p  # noqa: E402
 
-RUNS = os.path.join(ROOT, "results", "iclr", "bench_runs")
-OUT = os.path.join(ROOT, "iclr", "bench_replication")
+RUNS = os.path.join(ROOT, "results", "experiments", "bench_runs")
+OUT = os.path.join(ROOT, "experiments", "bench_replication")
 COMPONENTS = ["ks_degree", "d_modularity", "d_r_E_deg", "d_clustering", "d_assortativity", "d_isolation"]
 
 

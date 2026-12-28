@@ -1,11 +1,11 @@
-# tools/iclr/arch_eval.py
+# tools/experiments/arch_eval.py
 """
 Density-conditioned component evaluation + the three-stage attribution matrix
 for the in-vivo architecture grid.
 
-Inputs : results/iclr/arch_runs/{arch}_{scorer}_{class}/seed{s}/edges_sim.csv
+Inputs : results/experiments/arch_runs/{arch}_{scorer}_{class}/seed{s}/edges_sim.csv
          (scorer in {llm, twin, llmperm}) + conditional ER replicates (100/class)
-Outputs (iclr/arch_eval/):
+Outputs (experiments/arch_eval/):
   arch_conditional_eval.csv   per-run component errors
   arch_tests.csv              one-sided fidelity tests (LLM better than ER / twin)
   arch_detectability.csv      two-sided LLM-vs-twin tests + bootstrap CI + TOST
@@ -50,7 +50,7 @@ import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "tools"))
-sys.path.insert(0, os.path.join(ROOT, "tools", "iclr"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "experiments"))
 
 from run_conditional_eval import (graph_components, component_errors,  # noqa: E402
                                   project_topm)
@@ -61,7 +61,7 @@ CLASSES = ["A", "B", "C", "D"]
 ARCHS = ["T0", "T1", "T2", "T3", "T4", "T5"]
 COMPONENTS = ["ks_degree", "d_modularity", "d_r_E_deg", "d_clustering",
               "d_assortativity", "d_isolation"]
-OUTDIR = os.path.join(ROOT, "iclr", "arch_eval")
+OUTDIR = os.path.join(ROOT, "experiments", "arch_eval")
 EQUIV_SD_MULT = 0.5      # equivalence margin: 0.5 x pooled within-site twin SD
 N_BOOT = 5000
 
@@ -103,7 +103,7 @@ def main():
         obs_c = graph_components(G_obs, nodes)
         for arch in ARCHS:
             for scorer in ["llm", "twin", "llmperm"]:
-                d = os.path.join(ROOT, "results/iclr/arch_runs", f"{arch}_{scorer}_{c}")
+                d = os.path.join(ROOT, "results/experiments/arch_runs", f"{arch}_{scorer}_{c}")
                 if not os.path.isdir(d):
                     continue
                 for sd in sorted(os.listdir(d)):

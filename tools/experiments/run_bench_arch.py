@@ -1,14 +1,14 @@
-# tools/iclr/run_bench_arch.py
+# tools/experiments/run_bench_arch.py
 """
 Replication runs: critical architecture cells on public datasets.
 
 Usage:
-  PYTHONHASHSEED=0 python tools/iclr/run_bench_arch.py \
+  PYTHONHASHSEED=0 python tools/experiments/run_bench_arch.py \
       --arch T3 --dataset glasgow_s50 --scorer gpt4omini --seeds 0,1,2,3,4
   ... --scorer twin:gpt4omini     (volume-matched random twin for that model)
   ... --scorer twinemp:gpt4omini  (scale-matched twin: empirical scores for every arch)
 
-Outputs: results/iclr/bench_runs/{arch}_{model}_{llm|twin}_{dataset}/seed{s}/
+Outputs: results/experiments/bench_runs/{arch}_{model}_{llm|twin}_{dataset}/seed{s}/
 Fallback rates logged per run; uses bench_calib best params + dataset
 trait_keys; twin volume matching (variable archs) pools the LLM runs'
 decision counts; twin scores drawn from the model's empirical distribution.
@@ -22,7 +22,7 @@ import sys
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
@@ -52,7 +52,7 @@ def main():
     args = ap.parse_args()
 
     ds = load(args.dataset)
-    best_f = os.path.join(ROOT, "results/iclr/bench_calib",
+    best_f = os.path.join(ROOT, "results/experiments/bench_calib",
                           f"{args.arch}_{args.dataset}", "best_params.json")
     with open(best_f) as f:
         params = json.load(f)
@@ -64,7 +64,7 @@ def main():
     #             where a score threshold binds)
     #   twinemp = scale-matched twin: empirical scores for every architecture
     #             (recommended when the calibrated weight rule is score-based;
-    #             tools/iclr/scale_matched_twin.py reports the check)
+    #             tools/experiments/scale_matched_twin.py reports the check)
     is_twin = args.scorer.startswith(("twin:", "twinemp:"))
     scale_matched = args.scorer.startswith("twinemp:")
     mkey = args.scorer.split(":", 1)[1] if is_twin else args.scorer
@@ -77,15 +77,15 @@ def main():
         provider, model = "random", "none"
         if scale_matched:
             params["twin_score_dist_file"] = os.path.join(
-                ROOT, f"iclr/twin_score_dist_{mkey}.json")
+                ROOT, f"experiments/twin_score_dist_{mkey}.json")
         if params.get("choice_mode") == "variable":
             # volume matching from this cell's LLM runs
-            cf = os.path.join(ROOT, "results/iclr/bench_runs",
+            cf = os.path.join(ROOT, "results/experiments/bench_runs",
                               f"counts_{args.arch}_{mkey}_{args.dataset}.json")
             if not os.path.isfile(cf):
                 counts = []
                 for p in glob.glob(os.path.join(
-                        ROOT, "results/iclr/bench_runs",
+                        ROOT, "results/experiments/bench_runs",
                         f"{args.arch}_{mkey}_llm_{args.dataset}",
                         "seed*/decision_counts.csv")):
                     counts += pd.read_csv(p)["n_chosen"].astype(int).tolist()
@@ -93,12 +93,12 @@ def main():
                 json.dump(counts, open(cf, "w"))
             params["twin_counts_file"] = cf
             params["twin_score_dist_file"] = os.path.join(
-                ROOT, f"iclr/twin_score_dist_{mkey}.json")
+                ROOT, f"experiments/twin_score_dist_{mkey}.json")
     else:
         provider, model = MODELS[mkey]
 
     for seed in [int(s) for s in args.seeds.split(",")]:
-        outdir = os.path.join(ROOT, "results/iclr/bench_runs", tag,
+        outdir = os.path.join(ROOT, "results/experiments/bench_runs", tag,
                               f"seed{seed}")
         if os.path.isfile(os.path.join(outdir, "edges_sim.csv")):
             print(f"[skip] {tag} seed{seed}")

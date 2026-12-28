@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Run surface-form probe cells for one model, with cell-level parallelism.
-# Usage: tools/iclr/run_grid.sh <model_key> [parallel=4] [N=320]
+# Usage: tools/experiments/run_grid.sh <model_key> [parallel=4] [N=320]
 # Cells: {classroom_id,numeric,alpha2,hex8} x L{10,30,60} + {names_en,names_ja} x L{10,30}
 # Skips cells whose output CSV already exists with the full N rows.
 set -u
@@ -20,16 +20,16 @@ done
 
 run_cell () {
   local fmt=$1 L=$2
-  local out="results/iclr/surface_form/decisions_${MODEL}_${fmt}_L${L}.csv"
+  local out="results/experiments/surface_form/decisions_${MODEL}_${fmt}_L${L}.csv"
   if [ -f "$out" ] && [ "$(($(wc -l < "$out") - 1))" -ge "$N" ]; then
     echo "[skip] $out complete"; return 0
   fi
-  $PY tools/iclr/surface_form_probe.py --model "$MODEL" --format "$fmt" \
-      --L "$L" --N "$N" > "results/iclr/surface_form/log_${MODEL}_${fmt}_L${L}.txt" 2>&1
-  tail -1 "results/iclr/surface_form/log_${MODEL}_${fmt}_L${L}.txt"
+  $PY tools/experiments/surface_form_probe.py --model "$MODEL" --format "$fmt" \
+      --L "$L" --N "$N" > "results/experiments/surface_form/log_${MODEL}_${fmt}_L${L}.txt" 2>&1
+  tail -1 "results/experiments/surface_form/log_${MODEL}_${fmt}_L${L}.txt"
 }
 
-mkdir -p results/iclr/surface_form
+mkdir -p results/experiments/surface_form
 i=0
 for cell in "${CELLS[@]}"; do
   run_cell $cell &

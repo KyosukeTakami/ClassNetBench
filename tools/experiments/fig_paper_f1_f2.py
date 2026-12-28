@@ -1,6 +1,6 @@
-# tools/iclr/fig_paper_f1_f2.py
+# tools/experiments/fig_paper_f1_f2.py
 """Paper figures F1 (framework schematic) and F2 (identifiability matrix
-with attribution flags) -> iclr/paper/fig_{framework,matrix}.pdf"""
+with attribution flags) -> experiments/paper/fig_{framework,matrix}.pdf"""
 import os
 import sys
 
@@ -13,7 +13,7 @@ from audit_common import PAL, GRAY, INK, INK2  # noqa: E402
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.patches import FancyBboxPatch, FancyArrowPatch  # noqa: E402
 
-OUT = os.path.join(ROOT, "iclr", "paper")
+OUT = os.path.join(ROOT, "experiments", "paper")
 
 
 def box(ax, x, y, w, h, text, fc, fontsize=8.3, tc=None):
@@ -209,7 +209,7 @@ def _draw(mat, flags, path, title=None, density=None):
 
 def f2():
     import pandas as pd
-    D = os.path.join(ROOT, "iclr", "arch_eval")
+    D = os.path.join(ROOT, "experiments", "arch_eval")
     # primary: density-matched (common edge count m*)
     mat = pd.read_csv(os.path.join(D, "density_attribution_matrix.csv"), index_col=0)
     fl = pd.read_csv(os.path.join(D, "density_attribution_flags.csv"))

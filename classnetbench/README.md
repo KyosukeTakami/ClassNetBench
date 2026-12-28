@@ -16,9 +16,9 @@ The audit's question is not *"does the simulation look realistic?"* but:
 | `datasets.py` | standardized loaders: Knecht klas12b, Glasgow s50 (public SIENA data, fetched from original hosts), + `synthetic_*` presets |
 | `synthetic.py` | planted-mechanism generator (homophily / popularity / blocks / reciprocity knobs) for mechanism-recovery tests |
 | `run_bench.py` | one command: observed targets + conditional references (ER / degree-preserving / trait-logit) + component-wise evaluation of provided runs |
-| `bench_sim.py` | run the architecture suite (T0–T5; `tools/iclr/arch_defs.py`) on any dataset |
+| `bench_sim.py` | run the architecture suite (T0–T5; `tools/experiments/arch_defs.py`) on any dataset |
 | `fetch.sh` | fetch public raw data (never redistributed; research-use terms of the SIENA archive apply) |
-| `../tools/iclr/` | audit machinery: twin calibration, surface-form probe, mechanism recovery, replication evaluation |
+| `../tools/experiments/` | audit machinery: twin calibration, surface-form probe, mechanism recovery, replication evaluation |
 
 Standardized dataset interface: `load(name) -> {nodes (z-scored traits),
 edges (directed nominations), focal_trait, traits, meta}`.
@@ -34,11 +34,11 @@ edges (directed nominations), focal_trait, traits, meta}`.
 With API keys in `.env` (OPENAI_API_KEY etc.), LLM cells run via:
 
 ```bash
-PYTHONHASHSEED=0 python tools/iclr/run_bench_arch.py \
+PYTHONHASHSEED=0 python tools/experiments/run_bench_arch.py \
     --arch T3 --dataset glasgow_s50 --scorer gpt4omini
-PYTHONHASHSEED=0 python tools/iclr/run_bench_arch.py \
+PYTHONHASHSEED=0 python tools/experiments/run_bench_arch.py \
     --arch T3 --dataset glasgow_s50 --scorer twin:gpt4omini
-PYTHONHASHSEED=0 python tools/iclr/bench_arch_eval.py
+PYTHONHASHSEED=0 python tools/experiments/bench_arch_eval.py
 ```
 
 ## Audit rules (summary)
@@ -54,7 +54,7 @@ PYTHONHASHSEED=0 python tools/iclr/bench_arch_eval.py
    displayed-label spaces) — models prefer labels, not students, unless
    proven otherwise.
 4. Validate the pipeline itself on planted mechanisms
-   (`tools/iclr/mechanism_recovery.py`): specificity (random certifies
+   (`tools/experiments/mechanism_recovery.py`): specificity (random certifies
    nothing) and signature recovery.
 
 ## Data ethics

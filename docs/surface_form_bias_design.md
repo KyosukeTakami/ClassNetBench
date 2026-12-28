@@ -64,7 +64,7 @@ students. Probing at the decision level therefore:
 | `names_ja` | Haruto, Yui | semantic, romanized; context relevance + cross-culture |
 
 Rosters: M = 2L unique labels per format, generated once with a fixed seed and
-frozen in the repo (`iclr/rosters.json`) for reproducibility.
+frozen in the repo (`experiments/rosters.json`) for reproducibility.
 
 ### 3.2 Models (tiered)
 - Tier A (all cells): gpt-4o-mini, gemini-3.6-flash, claude-haiku-4-5
@@ -126,7 +126,7 @@ US$15–40 all-in (Sonnet 5 the main cost driver). Pilot first (Section 8).
 
 ## 7. Analysis products
 
-- `results/iclr/surface_form/decisions_{model}_{format}_L{L}.csv` (raw)
+- `results/experiments/surface_form/decisions_{model}_{format}_L{L}.csv` (raw)
 - consistency/concentration/position tables + small-multiples figure
   (format × model heatmap of ρ; R_k curves by L; name-attribute forest plot)
 - all seeds fixed; rosters frozen; analysis scripted end-to-end.
@@ -203,7 +203,7 @@ Remaining optional cells: persona secondary; contiguous-roster follow-up
 
 Name rosters are fully synthetic: hardcoded lists of common given names drawn
 from public name-frequency statistics (US top baby names; common Japanese
-given names, romanized), frozen in `iclr/rosters.json`. The underlying
+given names, romanized), frozen in `experiments/rosters.json`. The underlying
 classroom study data contain NO participant names (pseudonymous IDs only),
-and nothing under `tools/iclr/` reads `data_sna/`. No correspondence between
+and nothing under `tools/experiments/` reads `data_sna/`. No correspondence between
 roster names and real participants exists or can be constructed.

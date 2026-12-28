@@ -1,13 +1,13 @@
-# tools/iclr/openweight_eval.py
+# tools/experiments/openweight_eval.py
 """
-Open-weight replication evaluation (ICLR): headline cells for a locally
+Open-weight replication evaluation: headline cells for a locally
 served open-weight model vs. its volume-matched twin and conditional ER,
 per public dataset. Same component-wise, density-conditioned machinery as
 bench_arch_eval.py; run-level permutation tests (mechanism_recovery.perm_p).
 
 Usage:
-  PYTHONHASHSEED=0 python tools/iclr/openweight_eval.py --model qwen3_32b
-Outputs: results/iclr/bench_replication/openweight_{model}.csv (+ stdout table)
+  PYTHONHASHSEED=0 python tools/experiments/openweight_eval.py --model qwen3_32b
+Outputs: results/experiments/bench_replication/openweight_{model}.csv (+ stdout table)
 """
 import argparse
 import os
@@ -18,7 +18,7 @@ import numpy as np
 import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
@@ -29,7 +29,7 @@ from mechanism_recovery import perm_p  # noqa: E402
 
 # headline cell -> component the certified/silent claim is about
 HEADLINE = [("T0", "d_modularity"), ("T2", "d_clustering"), ("T3", "d_modularity")]
-RUNS = os.path.join(ROOT, "results/iclr/bench_runs")
+RUNS = os.path.join(ROOT, "results/experiments/bench_runs")
 
 
 def cell_errors(tag, ds, ids, m, obs, seeds):
@@ -92,7 +92,7 @@ def main():
                              llm=np.mean(a), twin=np.mean(b), er=np.mean(e),
                              p_twin=p_tw, p_er=p_er, verdict=verdict))
     df = pd.DataFrame(rows)
-    outd = os.path.join(ROOT, "results/iclr/bench_replication"); os.makedirs(outd, exist_ok=True)
+    outd = os.path.join(ROOT, "results/experiments/bench_replication"); os.makedirs(outd, exist_ok=True)
     df.to_csv(os.path.join(outd, f"openweight_{args.model}.csv"), index=False)
     pd.set_option("display.width", 200)
     print(df.round(3).to_string(index=False))

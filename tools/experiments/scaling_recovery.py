@@ -1,4 +1,4 @@
-# tools/iclr/scaling_recovery.py
+# tools/experiments/scaling_recovery.py
 """
 Network-size scaling of the audit (reviewer request): does mechanism
 recovery hold as network size grows beyond classroom scale?
@@ -12,7 +12,7 @@ random -> nothing (specificity at every scale).
 Seeds: 10+10 for n<=100; 5+5 for n>=250. ER replicates: 100 (n<=100),
 50 (n>=250). All CPU.
 
-Output: iclr/mechanism_recovery/scaling_{eval,matrix}.csv
+Output: experiments/mechanism_recovery/scaling_{eval,matrix}.csv
 """
 import os
 import sys
@@ -22,7 +22,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
@@ -35,14 +35,14 @@ from mechanism_recovery import (SHELL, target_from_run, eval_run,  # noqa: E402
                                 perm_p, COMPONENTS)
 from audit_common import holm  # noqa: E402
 
-OUT = os.path.join(ROOT, "iclr", "mechanism_recovery")
+OUT = os.path.join(ROOT, "experiments", "mechanism_recovery")
 SIZES = [25, 50, 100, 250, 500]
 MECHS = {"random": set(), "homophily": {"d_clustering"},
          "popularity": {"d_r_E_deg"}, "memory": {"d_reciprocity"}}
 
 
 def run_side(ds, provider, model, seed, params, n):
-    outdir = os.path.join(ROOT, "results/iclr/mech_scaling",
+    outdir = os.path.join(ROOT, "results/experiments/mech_scaling",
                           f"n{n}_{model}_{provider}", f"seed{seed}")
     os.makedirs(outdir, exist_ok=True)
     if not os.path.isfile(os.path.join(outdir, "edges_sim.csv")):

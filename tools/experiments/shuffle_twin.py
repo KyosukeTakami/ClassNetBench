@@ -1,4 +1,4 @@
-# tools/iclr/shuffle_twin.py
+# tools/experiments/shuffle_twin.py
 """
 Decision-level identity-shuffle twin (a stronger architecture-matched null).
 
@@ -12,10 +12,10 @@ scores to identities.  Valid for architectures whose decisions do not depend on
 the evolving graph (T0, T1, T2, T5); memory architectures (T3, T4) are excluded
 because their logged decisions are conditional on the graph the LLM produced.
 
-Inputs : results/iclr/arch_runs/{arch}_llm_{class}/seed{s}/interaction_log.csv
-         iclr/arch_calib/{arch}_{class}.json
-Outputs: iclr/arch_eval/shuffle_twin_eval.csv   (per-run component errors)
-         iclr/arch_eval/shuffle_twin_tests.csv  (LLM vs shuffle-twin, per component)
+Inputs : results/experiments/arch_runs/{arch}_llm_{class}/seed{s}/interaction_log.csv
+         experiments/arch_calib/{arch}_{class}.json
+Outputs: experiments/arch_eval/shuffle_twin_eval.csv   (per-run component errors)
+         experiments/arch_eval/shuffle_twin_tests.csv  (LLM vs shuffle-twin, per component)
 Requires PYTHONHASHSEED=0 (pool replay uses hash()).
 """
 import json
@@ -28,7 +28,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
@@ -57,7 +57,7 @@ ARCHS = ["T0", "T1", "T2", "T5"]          # graph-independent decisions only
 SEEDS = [0, 1, 2, 3, 4]
 COMPONENTS = ["ks_degree", "d_modularity", "d_r_E_deg", "d_clustering",
               "d_assortativity", "d_isolation"]
-OUT = os.path.join(ROOT, "iclr", "arch_eval")
+OUT = os.path.join(ROOT, "experiments", "arch_eval")
 
 
 def shuffle_log(log, pools, rng):
@@ -97,11 +97,11 @@ def main():
         m_obs = G_obs.number_of_edges()
         obs_c = graph_components(G_obs, nodes)
         for arch in ARCHS:
-            with open(os.path.join(ROOT, "iclr", "arch_calib", f"{arch}_{c}.json")) as f:
+            with open(os.path.join(ROOT, "experiments", "arch_calib", f"{arch}_{c}.json")) as f:
                 cfg = json.load(f)
             cfg.setdefault("rank_weights", None)
             for s in SEEDS:
-                lp = os.path.join(ROOT, "results/iclr/arch_runs", f"{arch}_llm_{c}", f"seed{s}",
+                lp = os.path.join(ROOT, "results/experiments/arch_runs", f"{arch}_llm_{c}", f"seed{s}",
                                   "interaction_log.csv")
                 if not os.path.isfile(lp):
                     continue

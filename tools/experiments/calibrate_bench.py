@@ -1,4 +1,4 @@
-# tools/iclr/calibrate_bench.py
+# tools/experiments/calibrate_bench.py
 """
 Twin-based architecture calibration on ClassNetBench public datasets
 (replication workstream: critical cells {T0, T2, T3, T5}).
@@ -9,12 +9,12 @@ dataset trait_keys, focal-trait coupling component. Objective = the same
 isolation, directed reciprocity) with the in-vivo weights.
 
 Usage:
-  PYTHONHASHSEED=0 python tools/iclr/calibrate_bench.py \
+  PYTHONHASHSEED=0 python tools/experiments/calibrate_bench.py \
       --datasets knecht_klas12b,glasgow_s50 --archs T0,T2,T3,T5 \
       --trials 100 --reps 3 --nproc 8
 
-Output: results/iclr/bench_calib/{arch}_{dataset}/best_params.json
-        (mirrored to iclr/bench_calib/ for tracking)
+Output: results/experiments/bench_calib/{arch}_{dataset}/best_params.json
+        (mirrored to experiments/bench_calib/ for tracking)
 """
 import argparse
 import json
@@ -29,7 +29,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
@@ -97,7 +97,7 @@ def eval_trial(task):
     params["trait_keys"] = ds["traits"]
     if params.get("choice_mode") == "variable":
         params["twin_score_dist_file"] = os.path.join(
-            ROOT, "iclr/twin_score_dist_gpt4omini.json")
+            ROOT, "experiments/twin_score_dist_gpt4omini.json")
     losses = []
     for rep in range(reps):
         with tempfile.TemporaryDirectory() as td:
@@ -134,7 +134,7 @@ def main():
 
     df = pd.DataFrame(rows)
     for (arch, dsname), sub in df.groupby(["arch", "dataset"]):
-        for outroot in ["results/iclr/bench_calib", "iclr/bench_calib"]:
+        for outroot in ["results/experiments/bench_calib", "experiments/bench_calib"]:
             d = os.path.join(ROOT, outroot, f"{arch}_{dsname}")
             os.makedirs(d, exist_ok=True)
             sub.sort_values("loss").to_csv(

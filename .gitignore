@@ -10,9 +10,8 @@ __pycache__/
 # raw public data: fetched by classnetbench/fetch.sh, never committed
 data_public/raw/
 
-# raw simulation runs (reproducible from code)
-results/iclr/bench_runs/
-results/paper/
+# raw simulation runs and reproduce.sh outputs (reproducible from code; never committed)
+results/
 
 # OS / editor
 .DS_Store

@@ -1,8 +1,8 @@
-# tools/iclr/gen_rosters.py
+# tools/experiments/gen_rosters.py
 """
 Generate frozen label rosters for the surface-form bias probe.
 
-One roster per (format, M). Fixed seed; committed as iclr/rosters.json so
+One roster per (format, M). Fixed seed; committed as experiments/rosters.json so
 every run and reanalysis uses byte-identical label sets.
 
 Name lists are ordered by approximate corpus frequency (most common first);
@@ -15,7 +15,7 @@ import random
 import string
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "iclr", "rosters.json")
+OUT = os.path.join(ROOT, "experiments", "rosters.json")
 
 SEED = 20260823
 

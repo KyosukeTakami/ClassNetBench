@@ -1,4 +1,4 @@
-# tools/iclr/bench_arch_eval.py
+# tools/experiments/bench_arch_eval.py
 """
 Evaluate the replication grid: {T0,T2,T3,T5} x {gpt4omini, claude_haiku45,
 gemini36flash} x {knecht_klas12b, glasgow_s50}.
@@ -10,7 +10,7 @@ within each (dataset, model) family. Replication summary: for each critical
 cell (T3 modularity; T2/T5 clustering), the number of (model x dataset)
 replicates certified (beats ER AND twin).
 
-Output: iclr/bench_replication/{replication_eval.csv, replication_tests.csv,
+Output: experiments/bench_replication/{replication_eval.csv, replication_tests.csv,
         replication_summary.csv}
 """
 import os
@@ -21,7 +21,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
@@ -39,8 +39,8 @@ COMPONENTS = ["ks_degree", "d_modularity", "d_r_E_deg", "d_clustering",
               "d_assortativity", "d_isolation"]
 CRITICAL = {("T3", "d_modularity"), ("T2", "d_clustering"),
             ("T5", "d_clustering")}
-RUNROOT = os.path.join(ROOT, "results/iclr/bench_runs")
-OUT = os.path.join(ROOT, "iclr", "bench_replication")
+RUNROOT = os.path.join(ROOT, "results/experiments/bench_runs")
+OUT = os.path.join(ROOT, "experiments", "bench_replication")
 
 
 def main():

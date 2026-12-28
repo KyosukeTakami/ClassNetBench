@@ -1,4 +1,4 @@
-# tools/iclr/mechanism_confusion.py
+# tools/experiments/mechanism_confusion.py
 """
 Cross-mechanism confusion matrix for the audit (no new simulation: policy and
 twin runs are target-independent under init_graph=empty; only evaluation
@@ -10,7 +10,7 @@ suite; Holm within each (m, m') family). Report the number of certified
 components per pair. Discrimination claim: diagonal >> off-diagonal, and
 off-diagonal pairs do not get certified on the target mechanism's signature.
 
-Output: iclr/mechanism_recovery/confusion_matrix.csv (+ signature-hit matrix)
+Output: experiments/mechanism_recovery/confusion_matrix.csv (+ signature-hit matrix)
 """
 import os
 import sys
@@ -20,7 +20,7 @@ import pandas as pd
 import networkx as nx
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-for p in ["src", "tools", "classnetbench", os.path.join("tools", "iclr")]:
+for p in ["src", "tools", "classnetbench", os.path.join("tools", "experiments")]:
     sys.path.insert(0, os.path.join(ROOT, p))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
@@ -30,8 +30,8 @@ from mechanism_recovery import (base_nodes, target_from_run, eval_run,  # noqa: 
                                 perm_p, CASES, COMPONENTS, N_SEEDS)
 from audit_common import holm  # noqa: E402
 
-RUNROOT = os.path.join(ROOT, "results/iclr/mech_recovery")
-OUT = os.path.join(ROOT, "iclr", "mechanism_recovery")
+RUNROOT = os.path.join(ROOT, "results/experiments/mech_recovery")
+OUT = os.path.join(ROOT, "experiments", "mechanism_recovery")
 
 
 def run_dir(mech, seed, provider):

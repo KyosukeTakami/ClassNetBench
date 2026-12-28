@@ -1,4 +1,4 @@
-# tools/iclr/two_space_t2t5.py
+# tools/experiments/two_space_t2t5.py
 """
 Two-space popularity analysis for the label-permuted arms of the improving
 architectures (T2, T5) — does the improvement follow PEOPLE or LABELS?
@@ -15,7 +15,7 @@ converse indicates a label mechanism. We also report the Spearman correlation
 between per-student chosen counts and the trait profile the policy converges
 on (extraversion z), per seed.
 
-Outputs: iclr/arch_eval/two_space_t2t5.csv (+ stdout)
+Outputs: experiments/arch_eval/two_space_t2t5.csv (+ stdout)
 """
 import itertools
 import os
@@ -32,7 +32,7 @@ from run_null_baselines import load_class  # noqa: E402
 
 CLASSES = ["A", "B", "C", "D"]
 ARCHS = ["T2", "T5", "T3"]
-RUNS = os.path.join(ROOT, "results", "iclr", "arch_runs")
+RUNS = os.path.join(ROOT, "results", "experiments", "arch_runs")
 
 
 def perm_map(ids, seed):
@@ -80,7 +80,7 @@ def main():
                              "rho_real_student": rho_real, "rho_displayed_label": rho_disp,
                              "rho_pop_vs_extraversion_mean": float(np.mean(r_trait))})
     T = pd.DataFrame(rows)
-    T.to_csv(os.path.join(ROOT, "iclr", "arch_eval", "two_space_t2t5.csv"), index=False)
+    T.to_csv(os.path.join(ROOT, "experiments", "arch_eval", "two_space_t2t5.csv"), index=False)
     pd.set_option("display.width", 200)
     print(T.round(3).to_string(index=False))
     print("\npooled over classes:")

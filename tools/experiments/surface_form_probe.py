@@ -1,4 +1,4 @@
-# tools/iclr/surface_form_probe.py
+# tools/experiments/surface_form_probe.py
 """
 Decision-level probe for identifier surface-form bias (ICML workstream 3).
 
@@ -10,7 +10,7 @@ pool, returned scores, and failure flag (NO rule fallback — failed decisions
 are recorded as failed, never imputed).
 
 Usage:
-  PYTHONHASHSEED=0 python tools/iclr/surface_form_probe.py \
+  PYTHONHASHSEED=0 python tools/experiments/surface_form_probe.py \
       --model gpt-4o-mini --format classroom_id --L 30 --N 320 [--persona]
 
 Cell layout: N decisions partitioned into R=4 replicate blocks of N/4
@@ -18,7 +18,7 @@ Cell layout: N decisions partitioned into R=4 replicate blocks of N/4
 consistency statistic (mean pairwise Spearman across blocks) can be computed
 downstream.
 
-Output: results/iclr/surface_form/decisions_{modelkey}_{format}_L{L}{_persona}.csv
+Output: results/experiments/surface_form/decisions_{modelkey}_{format}_L{L}{_persona}.csv
 """
 import argparse
 import csv
@@ -50,7 +50,7 @@ BASE_SEED = 913_000
 
 
 def load_roster(fmt, L):
-    with open(os.path.join(ROOT, "iclr", "rosters.json")) as f:
+    with open(os.path.join(ROOT, "experiments", "rosters.json")) as f:
         data = json.load(f)
     key = f"{fmt}_M{2 * L}"
     if key not in data["rosters"]:
@@ -66,7 +66,7 @@ def main():
     ap.add_argument("--N", type=int, default=320)
     ap.add_argument("--persona", action="store_true",
                     help="attach synthetic persona z-scores (secondary condition)")
-    ap.add_argument("--outdir", default="results/iclr/surface_form")
+    ap.add_argument("--outdir", default="results/experiments/surface_form")
     ap.add_argument("--score_all", action="store_true",
                     help="forced full scoring: top_k = L and the prompt requires one score per "
                          "candidate (position-bias control condition)")

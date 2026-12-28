@@ -290,7 +290,7 @@ class APILLMBase(BaseLLM):
 class LocalLLM(APILLMBase):
     """OpenAI-compatible endpoint (open-weight models via vLLM/ollama on the
     LAN DGX Spark cluster). Uses Chat Completions; base_url from LOCAL_BASE_URL
-    or cfg.base_url. No data leaves the LAN (open-weight replication for ICLR).
+    or cfg.base_url. No data leaves the LAN (open-weight replication).
     """
 
     def __init__(self, cfg: LLMConfig):

@@ -1,4 +1,4 @@
-# tools/iclr/calibrate_arch.py
+# tools/experiments/calibrate_arch.py
 """
 Twin-based calibration for ws2 architectures (design §5).
 
@@ -12,10 +12,10 @@ Fairness by construction: every architecture is calibrated by the same
 procedure on its own twin; none is tuned on LLM behavior.
 
 Usage:
-  PYTHONHASHSEED=0 python tools/iclr/calibrate_arch.py \
+  PYTHONHASHSEED=0 python tools/experiments/calibrate_arch.py \
       --archs T0,T1,T2,T3,T4,T5 --classes A,B,C,D --trials 100 --reps 3 --nproc 8
 
-Output: results/iclr/arch_calib/{arch}_{class}/best_params.json (+ leaderboard.csv)
+Output: results/experiments/arch_calib/{arch}_{class}/best_params.json (+ leaderboard.csv)
 """
 import argparse
 import json
@@ -30,7 +30,7 @@ import pandas as pd
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-sys.path.insert(0, os.path.join(ROOT, "tools", "iclr"))
+sys.path.insert(0, os.path.join(ROOT, "tools", "experiments"))
 assert os.environ.get("PYTHONHASHSEED") == "0"
 
 from simulate import run_simulate  # noqa: E402
@@ -78,7 +78,7 @@ def main():
     ap.add_argument("--nproc", type=int, default=8)
     args = ap.parse_args()
 
-    score_dist_file = os.path.join(ROOT, "iclr/twin_score_dist_gpt4omini.json")
+    score_dist_file = os.path.join(ROOT, "experiments/twin_score_dist_gpt4omini.json")
     tasks = []
     for arch in args.archs.split(","):
         for c in args.classes.split(","):
@@ -95,7 +95,7 @@ def main():
         rows = pool.map(eval_trial, tasks)
 
     df = pd.DataFrame(rows)
-    outroot = os.path.join(ROOT, "results/iclr/arch_calib")
+    outroot = os.path.join(ROOT, "results/experiments/arch_calib")
     for (arch, c), sub in df.groupby(["arch", "class"]):
         d = os.path.join(outroot, f"{arch}_{c}")
         os.makedirs(d, exist_ok=True)

@@ -21,6 +21,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-Frozen calibrations and aggregated result tables under iclr/
+Frozen calibrations and aggregated result tables under experiments/
 are released under CC BY 4.0. Public network data are NOT included; see
 classnetbench/fetch.sh and the SIENA archive's research-use terms.

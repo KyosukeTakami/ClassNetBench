@@ -1,4 +1,4 @@
-# tools/iclr/surface_form_analysis.py
+# tools/experiments/surface_form_analysis.py
 """
 Analysis for the surface-form bias probe cells.
 
@@ -11,8 +11,8 @@ Per decisions_*.csv cell:
     NREP simulations -> exact p-values for rho and Gini
   - names_*: rank regression of chosen rate on gender / freq_rank / length
 
-Output: results/iclr/surface_form/summary.csv (one row per cell)
-        results/iclr/surface_form/name_attributes.csv (names cells)
+Output: results/experiments/surface_form/summary.csv (one row per cell)
+        results/experiments/surface_form/name_attributes.csv (names cells)
 """
 import glob
 import itertools
@@ -27,7 +27,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DIR = os.path.join(ROOT, "results/iclr/surface_form")
+DIR = os.path.join(ROOT, "results/experiments/surface_form")
 NREP_NULL = 1000
 TOP_K = 4
 
@@ -119,7 +119,7 @@ def null_distribution(df, labels, L, nrep=NREP_NULL, seed=0):
 
 
 def main():
-    with open(os.path.join(ROOT, "iclr/rosters.json")) as f:
+    with open(os.path.join(ROOT, "experiments/rosters.json")) as f:
         rosters = json.load(f)["rosters"]
 
     rows, name_rows = [], []
@@ -166,8 +166,8 @@ def main():
                 name_rows.append({"model": model, "format": fmt, "L": L,
                                   "label": l, "chosen_rate": rate, **meta[l]})
 
-    # write summaries both to results/ (working) and iclr/ (git-tracked)
-    tracked = os.path.join(ROOT, "iclr", "surface_form")
+    # write summaries both to results/ (working) and experiments/ (git-tracked)
+    tracked = os.path.join(ROOT, "experiments", "surface_form")
     os.makedirs(tracked, exist_ok=True)
     sm = pd.DataFrame(rows)
     sm.to_csv(os.path.join(DIR, "summary.csv"), index=False)
