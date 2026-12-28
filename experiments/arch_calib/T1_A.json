@@ -10,5 +10,5 @@
   "add_if_absent": 1,
   "top_k": 3,
   "select_threshold": 0.721,
-  "twin_score_dist_file": "iclr/twin_score_dist_gpt4omini.json"
+  "twin_score_dist_file": "experiments/twin_score_dist_gpt4omini.json"
 }
